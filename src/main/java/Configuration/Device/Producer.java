@@ -13,6 +13,4 @@ public class Producer {
     private String name;
     private Integer id;
     private ProducerEndPoints endPoints;
-    private long actualPower;
-    private long actualConsumption;
 }

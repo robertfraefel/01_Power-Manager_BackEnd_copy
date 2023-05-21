@@ -3,6 +3,7 @@ package Configuration.Controller;
 import Configuration.Device.Consumer;
 import Configuration.Device.Producer;
 import Configuration.Device.Request.DeviceRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,15 +21,13 @@ public class ConfigController {
     DeviceRequest deviceRequest = new DeviceRequest(consumerList,producerList);
 
     @PostMapping("/config")
-    public ResponseEntity<Void> createConfig(@RequestBody DeviceRequest deviceRequest) {
+    public void createConfig(@RequestBody DeviceRequest deviceRequest) {
         if (deviceRequest.getProducer()!=null) {
             producerList.addAll(deviceRequest.getProducer());
         }
         if (deviceRequest.getConsumer()!=null) {
             consumerList.addAll(deviceRequest.getConsumer());
         }
-        return ResponseEntity.ok().build();
-
     }
     @GetMapping("/config")
     public DeviceRequest getConfig() {
@@ -41,7 +40,7 @@ public class ConfigController {
 
     }
     @GetMapping("/config/consumer")
-    public List<Consumer> getConfigCondumer() {
+    public List<Consumer> getConfigConsumer() {
         return deviceRequest.getConsumer();
 
     }

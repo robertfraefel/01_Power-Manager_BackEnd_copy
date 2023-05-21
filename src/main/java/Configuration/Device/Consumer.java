@@ -16,7 +16,4 @@ public class Consumer {
     private Integer priority;
     private Integer expectedConsumption;
     private Integer minRunTime;
-    private Boolean powerOnCmd;
-    private Boolean powerOffCmd;
-    private long actualConsumption;
 }

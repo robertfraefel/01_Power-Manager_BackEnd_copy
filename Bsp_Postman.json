@@ -10,10 +10,7 @@
       "id": 85698518,
       "priority": 1,
       "expectedConsumption": 100,
-      "minRunTime": 5,
-      "powerOnCmd": true,
-      "powerOffCmd": false,
-      "actualConsumption": 100
+      "minRunTime": 5
     },
     {
       "endPoints": {
@@ -25,10 +22,7 @@
       "id": 85698458,
       "priority": 2,
       "expectedConsumption": 100,
-      "minRunTime": 5,
-      "powerOnCmd": true,
-      "powerOffCmd": false,
-      "actualConsumption": 100
+      "minRunTime": 5
     },
     {
       "endPoints": {
@@ -40,10 +34,7 @@
       "id": 54898458,
       "priority": 3,
       "expectedConsumption": 100,
-      "minRunTime": 5,
-      "powerOnCmd": true,
-      "powerOffCmd": false,
-      "actualConsumption": 100
+      "minRunTime": 5
     }
   ],
   "producer": [
@@ -53,9 +44,7 @@
         "url_actualPower": "http://192.168.1.46:8087/getPlainValue/plenticore.0.devices.local.Pv_P"
       },
       "name": "solarpanel",
-      "id": 671258,
-      "actualPower": 100,
-      "actualConsumption": 200
+      "id": 671258
     }
   ]
 }
