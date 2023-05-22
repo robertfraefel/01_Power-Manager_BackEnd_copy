@@ -1,18 +1,24 @@
 # 01_Configuration_Test
 RestController for:
-    - Configuration
+
+    - Configuration    
         - Create configuration
         - Add Consumer to configuration
         - Add Producer to configuration
+        
     - Producer devices
         - Create Producer device
+        
     - Consumer devices
         - Create Consumer device
 
 
 Save to SQL Database:
+
     - Configuration
+    
     - Producer devices
+    
     - Consumer devices
 
 
