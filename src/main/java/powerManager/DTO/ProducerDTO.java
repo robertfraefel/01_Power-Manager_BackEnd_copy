@@ -1,4 +1,4 @@
-package Configuration.Device.EndPoints;
+package powerManager.DTO;
 
 import lombok.*;
 
@@ -8,7 +8,10 @@ import lombok.*;
 @Setter
 @Getter
 @ToString
-public class ProducerEndPoints {
+
+public class ProducerDTO {
+    private Long id;
+    private String name;
     private String URL_actualPower;
     private String URL_actualConsumption;
 }

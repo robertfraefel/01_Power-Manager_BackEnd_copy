@@ -1,6 +1,5 @@
-package Configuration.Device;
+package powerManager.DTO;
 
-import Configuration.Device.EndPoints.ConsumerEndPoints;
 import lombok.*;
 
 //LOMBOK
@@ -9,11 +8,14 @@ import lombok.*;
 @Setter
 @Getter
 @ToString
-public class Consumer {
+
+public class ConsumerDTO {
+    private Long id;
     private String name;
-    private Integer id;
-    private ConsumerEndPoints endPoints;
     private Integer priority;
     private Integer expectedConsumption;
     private Integer minRunTime;
+    private String URL_powerOnCmd;
+    private String URL_powerOffCmd;
+    private String URL_actualConsumption;
 }
