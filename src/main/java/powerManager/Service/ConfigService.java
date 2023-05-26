@@ -31,8 +31,8 @@ public class ConfigService {
 
     public String addConfig(Config config){
 
-        boolean producerExists = configRepository.findById(config.getId()).isPresent();
-        if(producerExists){
+        boolean configExists = configRepository.findById(config.getId()).isPresent();
+        if(configExists){
             throw new IllegalStateException("Configuration ID already exists");
         }
 
