@@ -1,0 +1,89 @@
+package powerManager.Config.Service;
+
+import lombok.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import powerManager.Config.DTO.ConfigDTO;
+import powerManager.Config.Entities.Config;
+import powerManager.Config.Entities.ConsumerConfig;
+import powerManager.Config.Entities.ProducerConfig;
+import powerManager.Config.Exception.ConfigNotFoundException;
+import powerManager.Config.Repositories.ConfigRepository;
+import powerManager.Config.Repositories.ConsumerRepository;
+import powerManager.Config.Repositories.ProducerRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+
+//LOMBOK
+@NoArgsConstructor
+@Setter
+@Getter
+@ToString
+
+@Service
+public class ConfigService {
+    private ConfigRepository configRepository;
+    private ConsumerRepository consumerRepository;
+    private ProducerRepository producerRepository;
+
+    @Autowired
+    public ConfigService(ConfigRepository configRepository, ConsumerRepository consumerRepository, ProducerRepository producerRepository) {
+        this.configRepository = configRepository;
+        this.consumerRepository = consumerRepository;
+        this.producerRepository = producerRepository;
+    }
+
+    public String addConfig(Config config) {
+
+        boolean configExists = configRepository.findById(config.getId()).isPresent();
+        if(configExists){
+            throw new IllegalStateException("Configuration ID already exists");
+        }
+
+        configRepository.save(config);
+        return "Configuration added";
+
+    }
+
+    public String addConfigDTO(ConfigDTO configDTO) {
+        return addConfig(new Config(
+                configDTO.getId(),
+                configDTO.getName()
+                )
+        );
+    }
+
+    public ConfigDTO getConfigDTO(Long configId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Get not succesfull: config with id =" + configId + " not found"));
+        return new ConfigDTO(config.getId(), config.getName());
+    }
+
+    public List<ConfigDTO> getAllConfigDTO(){
+        List<Config> allConfigs = configRepository.findAll();
+        List<ConfigDTO> allConfigDTO = new ArrayList<>();
+        for(Config config : allConfigs) {
+            allConfigDTO.add(new ConfigDTO(config.getId(), config.getName()));
+        }
+        return allConfigDTO;
+    }
+
+    public void addConsumer(Long configId, Long consumerId){
+        Config config = configRepository.findById(configId).orElseThrow();
+        ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
+        config.addConsumer(consumer);
+        configRepository.save(config);
+    }
+
+    public void addProducer(Long configId, Long producerId){
+        Config config = configRepository.findById(configId).orElseThrow();
+        ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
+        config.addProducer(producer);
+        configRepository.save(config);
+    }
+
+}

@@ -1,0 +1,74 @@
+package powerManager.Config.Service;
+
+import lombok.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+
+import powerManager.Config.DTO.ConsumerDTO;
+import powerManager.Config.DTO.ConsumerToDTO;
+import powerManager.Config.Entities.ConsumerConfig;
+import powerManager.Config.Exception.ConsumerNotFoundException;
+import powerManager.Config.Repositories.ConsumerRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+//LOMBOK
+@NoArgsConstructor
+@Setter
+@Getter
+@ToString
+
+@Service
+public class ConsumerService {
+
+    private ConsumerRepository consumerRepository;
+
+    @Autowired
+    public ConsumerService(ConsumerRepository consumerRepository) {
+        this.consumerRepository = consumerRepository;
+    }
+
+    public String addConsumer(ConsumerConfig consumer){
+
+        boolean consumerExists = consumerRepository.findById(consumer.getId()).isPresent();
+        if(consumerExists){
+            throw new IllegalStateException("Consumer ID already exists");
+        }
+
+        consumerRepository.save(consumer);
+        return "Consumer added";
+    }
+
+    public String addConsumerDTO (ConsumerDTO consumerDTO){
+        return addConsumer(new ConsumerConfig(
+                consumerDTO.getId(),
+                consumerDTO.getName(),
+                consumerDTO.getPriority(),
+                consumerDTO.getExpectedConsumption(),
+                consumerDTO.getMinRunTime(),
+                consumerDTO.getURL_powerOnCmd(),
+                consumerDTO.getURL_powerOffCmd(),
+                consumerDTO.getURL_actualConsumption()
+                )
+        );
+    }
+
+    public ConsumerDTO getConsumerDTO(Long consumerId){
+        ConsumerConfig consumer = consumerRepository.findById(consumerId)
+                .orElseThrow(()-> new ConsumerNotFoundException("Get not succesfull: consumer with id =" + consumerId + " not found"));
+        return ConsumerToDTO.fromDomain(consumer);
+    }
+
+    public List<ConsumerDTO> getAllConsumerDTO(Long configId){
+        List<ConsumerConfig> allConsumer = consumerRepository.findConsumersByConfigurationsId(configId);
+        List<ConsumerDTO> allConsumerDTO = new ArrayList<>();
+        for( ConsumerConfig consumer : allConsumer){
+            allConsumerDTO.add(ConsumerToDTO.fromDomain(consumer));
+        }
+        return allConsumerDTO;
+    }
+
+
+}
