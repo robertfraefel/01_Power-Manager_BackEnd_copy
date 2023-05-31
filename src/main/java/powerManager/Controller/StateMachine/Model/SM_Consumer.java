@@ -1,0 +1,28 @@
+package powerManager.Controller.StateMachine.Model;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.Instant;
+
+//LOMBOK
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class SM_Consumer {
+
+    private Long id;
+    private String name;
+    private Integer priority;
+    private Integer expectedConsumption;
+    private Integer minRunTime;
+    private String URL_powerOnCmd;
+    private String URL_powerOffCmd;
+    private String URL_actualConsumption;
+    private Integer actualConsumption;
+    private String status;
+    private Long SwitchOnTime;
+}

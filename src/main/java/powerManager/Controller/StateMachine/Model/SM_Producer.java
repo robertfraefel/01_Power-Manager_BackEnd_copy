@@ -1,4 +1,4 @@
-package powerManager.IoBroker.Model;
+package powerManager.Controller.StateMachine.Model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,7 +10,12 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Producer {
+public class SM_Producer {
+
+    private Long id;
     private String name;
+    private String URL_actualPower;
+    private String URL_actualConsumption;
     private Integer actualPower;
+    private String status;
 }
