@@ -21,6 +21,12 @@ Save to SQL Database:
     
     - Consumer devices
 
+Get Data from IO-Broker:
 
+    - Get all devices from repository and get corresponding data form IO Broker
+    - Save data in new object
+    
+ Rest Controller for Web:
+ 
 
 ![PowerManager_DataFlow_SQL](https://github.com/AndreasBartholdi/01_Configuration_Test/assets/129902969/60f0a3f0-8a9b-44d8-ab14-32945ab68db4)
