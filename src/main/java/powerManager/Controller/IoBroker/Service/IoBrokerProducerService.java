@@ -6,7 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.springframework.web.reactive.function.client.WebClientResponseException;
+import reactor.core.publisher.Mono;
 
 
 @Service
@@ -15,26 +15,23 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 
 public class IoBrokerProducerService {
     private final WebClient webClient  = WebClient.create();
+    Mono<Integer> responseMono;
+    Integer responseFromClient;
 
     public Integer getActualPower(String uri){
-        try{
-            return webClient
+        responseMono = webClient
                     .get()
                     .uri(uri)
                     .accept(MediaType.APPLICATION_JSON)
                     .retrieve()
-                    .bodyToMono(Integer.class)
-                    .block();
-        } catch (WebClientResponseException ex) {
-            log.error("Error Response code is {} and the response body is {}" , ex.getStatusCode(),ex.getResponseBodyAsString());
-            log.error("WebclientResponseException in getActualPower", ex);
-            throw ex;
-        }catch(Exception ex){
-            log.error("Exception in getActualPower");
-            throw ex;
-        }
+                    .bodyToMono(Integer.class);
 
+        responseMono.subscribe(response -> {
+            responseFromClient = response;
+        }, error -> {
+            System.out.println("uri" + uri + "not reachable");
+            responseFromClient = -1;
+        });
+        return responseFromClient;
     }
-    private static class LogicException extends RuntimeException {}
-
 }

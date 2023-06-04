@@ -34,4 +34,18 @@ public class DeviceRestController {
     public List<SM_Producer> getProducers(){
         return stateMachine.getProducerList();
     }
+
+    @PostMapping("/Config/{id}")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public void setConfig(@PathVariable Long id){
+        stateMachine.setConfigId(id);
+    }
+    @GetMapping("/status")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public String getControllerStatus(){
+        return stateMachine.getActual_State().toString();
+    }
+
+
+
 }
