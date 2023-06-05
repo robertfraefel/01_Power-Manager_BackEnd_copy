@@ -12,7 +12,7 @@ import java.time.Instant;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class SM_Consumer {
+public class SM_Consumer implements Comparable<SM_Consumer> {
 
     private Long id;
     private String name;
@@ -25,4 +25,9 @@ public class SM_Consumer {
     private Integer actualConsumption;
     private String status;
     private Long SwitchOnTime;
+
+    @Override
+    public int compareTo(SM_Consumer consumer) {
+        return this.priority.compareTo(consumer.getPriority());
+    }
 }

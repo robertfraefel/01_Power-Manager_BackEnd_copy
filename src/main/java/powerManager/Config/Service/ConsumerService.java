@@ -34,9 +34,8 @@ public class ConsumerService {
 
         boolean consumerExists = consumerRepository.findById(consumer.getId()).isPresent();
         if(consumerExists){
-            throw new IllegalStateException("Consumer ID already exists");
+            throw new ConsumerNotFoundException("Consumer ID already exists");
         }
-
         consumerRepository.save(consumer);
         return "Consumer added";
     }
@@ -69,6 +68,5 @@ public class ConsumerService {
         }
         return allConsumerDTO;
     }
-
 
 }

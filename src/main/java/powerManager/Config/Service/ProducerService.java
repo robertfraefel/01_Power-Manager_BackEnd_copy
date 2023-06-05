@@ -32,7 +32,7 @@ public class ProducerService {
 
         boolean producerExists = producerRepository.findById(producer.getId()).isPresent();
         if(producerExists){
-            throw new IllegalStateException("Producer ID already exists");
+            throw new ProducerNotFoundException("Producer ID already exists");
         }
 
         producerRepository.save(producer);

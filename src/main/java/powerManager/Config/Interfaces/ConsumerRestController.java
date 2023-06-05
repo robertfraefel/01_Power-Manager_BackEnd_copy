@@ -32,7 +32,4 @@ public class ConsumerRestController {
     public List<ConsumerDTO> getAllConsumer(@PathVariable Long configId){
         return consumerService.getAllConsumerDTO(configId);
     }
-
-
-
 }

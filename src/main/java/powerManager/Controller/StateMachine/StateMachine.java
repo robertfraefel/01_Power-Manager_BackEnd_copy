@@ -12,6 +12,7 @@ import powerManager.Config.Repositories.ConsumerRepository;
 import powerManager.Config.Repositories.ProducerRepository;
 import powerManager.Controller.IoBroker.Service.IoBrokerConsumerService;
 import powerManager.Controller.IoBroker.Service.IoBrokerProducerService;
+import powerManager.Controller.LoadBalancer.LoadBalancer;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import powerManager.Controller.StateMachine.Model.SM_Producer;
 
@@ -35,6 +36,7 @@ public class StateMachine {
     private final ProducerRepository producerRepository;
     private final IoBrokerConsumerService ioBrokerConsumerService;
     private final IoBrokerProducerService ioBrokerProducerService;
+    private final LoadBalancer loadBalancer;
 
     List<SM_Consumer> consumerList = new ArrayList<>();
     List<SM_Producer> producerList = new ArrayList<>();
@@ -44,13 +46,15 @@ public class StateMachine {
                         ConsumerRepository consumerRepository,
                         ProducerRepository producerRepository,
                         IoBrokerConsumerService ioBrokerConsumerService,
-                        IoBrokerProducerService ioBrokerProducerService)
+                        IoBrokerProducerService ioBrokerProducerService,
+                        LoadBalancer loadBalancer)
     {
         this.configRepository = configRepository;
         this.consumerRepository = consumerRepository;
         this.producerRepository = producerRepository;
         this.ioBrokerConsumerService = ioBrokerConsumerService;
         this.ioBrokerProducerService = ioBrokerProducerService;
+        this.loadBalancer = loadBalancer;
         this.actual_State = State.WAIT;  //Start state
     }
     @Scheduled(fixedRate = 5000)
@@ -122,24 +126,11 @@ public class StateMachine {
     }
     private void StateRunning() {
         if (configId != 0) {
-            for (SM_Consumer smConsumer : consumerList) {
-                smConsumer
-                        .setActualConsumption(
-                                ioBrokerConsumerService
-                                        .getActualConsumption(
-                                                smConsumer
-                                                        .getURL_actualConsumption()));
+            loadBalancer.setActualConsumption(consumerList);
+            loadBalancer.setActualStatus(consumerList);
+            loadBalancer.getActualPower(producerList);
+            loadBalancer.powerBalancing(producerList,consumerList);
 
-            }
-            for (SM_Producer smProducer : producerList) {
-                smProducer
-                        .setActualPower(
-                                ioBrokerProducerService
-                                        .getActualPower(
-                                                smProducer
-                                                        .getURL_actualPower()));
-
-            }
         }
         else actual_State = State.STOPPED;
     }
