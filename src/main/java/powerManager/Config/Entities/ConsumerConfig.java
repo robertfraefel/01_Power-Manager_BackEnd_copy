@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.awt.print.Book;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -17,13 +18,16 @@ import static jakarta.persistence.CascadeType.PERSIST;
 @Getter
 
 @Entity
+@Table(name = "Consumers")
 public class ConsumerConfig {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
     @JsonIgnore
     @ManyToMany(mappedBy = "consumerList",fetch = FetchType.EAGER)
+
     private Set<Config> configurations = new HashSet<>();
 
     private String name;
@@ -43,5 +47,11 @@ public class ConsumerConfig {
         this.URL_powerOnCmd = URL_powerOnCmd;
         this.URL_powerOffCmd = URL_powerOffCmd;
         this.URL_actualConsumption = URL_actualConsumption;
+    }
+    @PreRemove
+    private void removeConfigAssociations() {
+        for (Config config : this.configurations) {
+            config.getConsumerList().remove(this);
+        }
     }
 }

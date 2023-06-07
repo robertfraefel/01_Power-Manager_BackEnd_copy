@@ -14,9 +14,11 @@ import java.util.Set;
 @Getter
 
 @Entity
+@Table(name = "Producers")
 public class ProducerConfig {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
     @JsonIgnore

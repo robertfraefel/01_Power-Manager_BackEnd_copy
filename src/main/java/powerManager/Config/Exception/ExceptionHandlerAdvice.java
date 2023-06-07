@@ -22,5 +22,19 @@ public class ExceptionHandlerAdvice {
                 .status(HttpStatus.NOT_FOUND)
                 .body("Error: " + e.getMessage());
     }
+    @ExceptionHandler(ConfigNotFoundException.class)
+    public ResponseEntity<String> handleException(ConfigNotFoundException e) {
+        // log exception
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body("Error: " + e.getMessage());
+    }
+    @ExceptionHandler(ConfigAlreadyExistsException.class)
+    public ResponseEntity<String> handleException(ConfigAlreadyExistsException e) {
+        // log exception
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body("Error: " + e.getMessage());
+    }
 }
 

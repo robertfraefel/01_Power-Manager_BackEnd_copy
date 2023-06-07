@@ -1,14 +1,16 @@
-package powerManager.WebRestController.Controller;
+package powerManager.WebRestController.Interfaces;
+
+import io.swagger.v3.oas.annotations.Parameter;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
+
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import powerManager.Controller.StateMachine.Model.SM_Producer;
 import powerManager.Controller.StateMachine.StateMachine;
-
 
 import java.util.List;
 
@@ -37,9 +39,16 @@ public class DeviceRestController {
 
     @PostMapping("/Config/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public void setConfig(@PathVariable Long id){
-        stateMachine.setConfigId(id);
+    public ResponseEntity<String>  setConfig(@PathVariable Long id){
+        return stateMachine.setConfigId(id);
     }
+    @PostMapping("/Command/{command}")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Parameter(description = "Set boolean 'true' to start controller. Set boolean 'false' to stop controller")
+    public ResponseEntity<String> setConfig(@PathVariable boolean command){
+        return stateMachine.setCommandRun(command);
+    }
+
     @GetMapping("/status")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public String getControllerStatus(){

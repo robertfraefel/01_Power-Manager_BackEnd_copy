@@ -12,9 +12,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/config/consumer")
 public class ConsumerRestController {
-    @Autowired
+
     private final ConsumerService consumerService;
 
+    @Autowired
     public ConsumerRestController(ConsumerService consumerService) {
         this.consumerService = consumerService;
     }

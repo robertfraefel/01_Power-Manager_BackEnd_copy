@@ -3,6 +3,8 @@ package powerManager.Controller.StateMachine;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Controller;
 import powerManager.Config.Entities.ConsumerConfig;
@@ -29,6 +31,7 @@ public class StateMachine {
     }
 
     private State actual_State;
+    private boolean commandRun;
     private Long configId = 0L;
 
     private final ConfigRepository configRepository;
@@ -77,18 +80,13 @@ public class StateMachine {
         }
     }
     private void StateWait(){
-        if(configId > 0) {
-            boolean configExists = configRepository.findById(configId).isPresent();
-            if (configExists) {
-                actual_State = State.INIT;
+        if(commandRun) {
+              actual_State = State.INIT;
             }
-            else{
-                System.out.println("Config not exists");}
-        }
 
     }
     private void StateInit() {
-        if (configId != 0) {
+        if (commandRun) {
             List<ConsumerConfig> allConsumer = consumerRepository.findConsumersByConfigurationsId(configId);
             for (ConsumerConfig consumer : allConsumer) {
                 consumerList.add(
@@ -125,7 +123,7 @@ public class StateMachine {
         } else actual_State = State.STOPPED;
     }
     private void StateRunning() {
-        if (configId != 0) {
+        if (commandRun) {
             loadBalancer.setActualConsumption(consumerList);
             loadBalancer.setActualStatus(consumerList);
             loadBalancer.getActualPower(producerList);
@@ -136,6 +134,35 @@ public class StateMachine {
     }
     private void StateStopped(){
         actual_State = State.WAIT;
+    }
+    public ResponseEntity<String> setConfigId(Long id){
+        if(!this.commandRun) {
+            boolean configExists = configRepository.findById(id).isPresent();
+            if (configExists) {
+                this.configId = id;
+                return ResponseEntity.status(HttpStatus.OK).body("ID " + id + " activated");
+            } else {
+                this.configId = 0L;
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID " + id + " not found");
+            }
+        }
+        else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Controller already running. Stop controller to activate new configuration");
+        }
+    }
+    public ResponseEntity<String> setCommandRun(boolean command){
+        if (command) {
+            if (this.configId > 0) {
+                this.commandRun = true;
+                return ResponseEntity.status(HttpStatus.OK).body("OK");
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No config loaded");
+            }
+        }
+        else{
+            this.commandRun = false;
+            return ResponseEntity.status(HttpStatus.OK).body("OK");
+        }
     }
 
 }

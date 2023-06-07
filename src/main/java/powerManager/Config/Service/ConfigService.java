@@ -8,6 +8,7 @@ import powerManager.Config.DTO.ConfigDTO;
 import powerManager.Config.Entities.Config;
 import powerManager.Config.Entities.ConsumerConfig;
 import powerManager.Config.Entities.ProducerConfig;
+import powerManager.Config.Exception.ConfigAlreadyExistsException;
 import powerManager.Config.Exception.ConfigNotFoundException;
 import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Config.Repositories.ConsumerRepository;
@@ -15,7 +16,6 @@ import powerManager.Config.Repositories.ProducerRepository;
 
 import java.util.ArrayList;
 import java.util.List;
-
 
 
 //LOMBOK
@@ -41,9 +41,8 @@ public class ConfigService {
 
         boolean configExists = configRepository.findById(config.getId()).isPresent();
         if(configExists){
-            throw new IllegalStateException("Configuration ID already exists");
+            throw new ConfigAlreadyExistsException("Configuration ID already exists");
         }
-
         configRepository.save(config);
         return "Configuration added";
 
@@ -84,6 +83,14 @@ public class ConfigService {
         ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
         config.addProducer(producer);
         configRepository.save(config);
+    }
+
+    public void deleteConsumer(Long configId,Long consumerId){
+        Config config = configRepository.findById(configId).orElseThrow();
+        ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
+        config.deleteConsumer(consumer);
+        configRepository.save(config);
+
     }
 
 }

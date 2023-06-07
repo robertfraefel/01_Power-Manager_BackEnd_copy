@@ -14,6 +14,7 @@ import java.util.List;
 public class ConfigRestController {
 
     private final ConfigService configService;
+
     @Autowired
     public ConfigRestController(ConfigService configService) {
         this.configService = configService;
@@ -41,5 +42,9 @@ public class ConfigRestController {
     @PostMapping("/producer/{configId}/{producerId}")
     public void addProducer(@PathVariable Long configId, @PathVariable Long producerId){
         configService.addProducer(configId,producerId);
+    }
+    @DeleteMapping("/{configId}/consumer/{consumerId}")
+    public void deleteConsumer(@PathVariable Long configId,@PathVariable Long consumerId){
+        configService.deleteConsumer(configId,consumerId);
     }
 }

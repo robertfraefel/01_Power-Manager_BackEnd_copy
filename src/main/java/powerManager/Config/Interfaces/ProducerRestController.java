@@ -12,12 +12,14 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/config/producer")
 public class ProducerRestController {
-    @Autowired
+
     private final ProducerService producerService;
 
+    @Autowired
     public ProducerRestController(ProducerService producerService) {
         this.producerService = producerService;
     }
+
     @PostMapping("")
     public String addProducer(@RequestBody ProducerDTO newProducer){
         return producerService.addProducerDTO(newProducer);
