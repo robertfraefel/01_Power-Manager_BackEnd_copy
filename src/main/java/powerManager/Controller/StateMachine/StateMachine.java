@@ -135,7 +135,7 @@ public class StateMachine {
     private void StateStopped(){
         actual_State = State.WAIT;
     }
-    public ResponseEntity<String> setConfigId(Long id){
+    /*public ResponseEntity<String> setConfigId(Long id){
         if(!this.commandRun) {
             boolean configExists = configRepository.findById(id).isPresent();
             if (configExists) {
@@ -149,8 +149,8 @@ public class StateMachine {
         else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Controller already running. Stop controller to activate new configuration");
         }
-    }
-    public ResponseEntity<String> setCommandRun(boolean command){
+    }*/
+    /*public ResponseEntity<String> setCommandRun(boolean command){
         if (command) {
             if (this.configId > 0) {
                 this.commandRun = true;
@@ -163,6 +163,6 @@ public class StateMachine {
             this.commandRun = false;
             return ResponseEntity.status(HttpStatus.OK).body("OK");
         }
-    }
+    }*/
 
 }
