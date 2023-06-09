@@ -1,3 +1,16 @@
+//*******************************************************************
+// Power Manager
+//
+// Description:
+// Controller to balance the remaining solarpower
+//
+// © Power-Manager Team:
+//      Fraefel Robert
+//      Steiner Daniel
+//      Bartholdi Andreas
+//*******************************************************************
+
+
 package powerManager;
 
 import jakarta.annotation.PostConstruct;
