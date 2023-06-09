@@ -43,8 +43,14 @@ public class ConfigRestController {
     public void addProducer(@PathVariable Long configId, @PathVariable Long producerId){
         configService.addProducer(configId,producerId);
     }
-    @DeleteMapping("/{configId}/consumer/{consumerId}")
+
+    @DeleteMapping("/consumer/{configId}/{consumerId}")
     public void deleteConsumer(@PathVariable Long configId,@PathVariable Long consumerId){
         configService.deleteConsumer(configId,consumerId);
+    }
+
+    @DeleteMapping("/producer/{configId}/{producerId}")
+    public void deleteProducer(@PathVariable Long configId,@PathVariable Long producerId){
+        configService.deleteProducer(configId,producerId);
     }
 }

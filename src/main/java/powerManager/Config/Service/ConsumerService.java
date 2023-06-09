@@ -60,8 +60,16 @@ public class ConsumerService {
         return ConsumerToDTO.fromDomain(consumer);
     }
 
-    public List<ConsumerDTO> getAllConsumerDTO(Long configId){
+    public List<ConsumerDTO> getAllConsumerWithConfigId(Long configId){
         List<ConsumerConfig> allConsumer = consumerRepository.findConsumersByConfigurationsId(configId);
+        List<ConsumerDTO> allConsumerDTO = new ArrayList<>();
+        for( ConsumerConfig consumer : allConsumer){
+            allConsumerDTO.add(ConsumerToDTO.fromDomain(consumer));
+        }
+        return allConsumerDTO;
+    }
+    public List<ConsumerDTO> getAllConsumerDTO(){
+        List<ConsumerConfig> allConsumer = consumerRepository.findAll();
         List<ConsumerDTO> allConsumerDTO = new ArrayList<>();
         for( ConsumerConfig consumer : allConsumer){
             allConsumerDTO.add(ConsumerToDTO.fromDomain(consumer));

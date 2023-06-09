@@ -57,14 +57,14 @@ public class Config {
         this.id = id;
         this.name = name;
     }
-    public void addConsumer(ConsumerConfig consumer){
-        consumerList.add(consumer);
-        consumer.getConfigurations().add(this);}
+    public void addConsumer(ConsumerConfig consumer){consumerList.add(consumer);}
 
     public void addProducer(ProducerConfig producer){producerList.add(producer);}
 
-    public void deleteConsumer(ConsumerConfig consumer){
-        consumerList.remove(consumer);
-        consumer.getConfigurations().remove(this);}
+    public void deleteConsumerFromConfig(ConsumerConfig consumer){
+        consumerList.removeIf(c -> c.getId().equals(consumer.getId()));}
+
+    public void deleteProducerFromConfig(ProducerConfig producer){
+        consumerList.removeIf(p -> p.getId().equals(producer.getId()));}
 
 }

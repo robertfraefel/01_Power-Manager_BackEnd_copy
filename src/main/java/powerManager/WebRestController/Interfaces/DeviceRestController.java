@@ -8,9 +8,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
-import powerManager.Controller.StateMachine.Model.SM_Consumer;
-import powerManager.Controller.StateMachine.Model.SM_Producer;
-import powerManager.Controller.StateMachine.StateMachine;
+import powerManager.WebRestController.DTO.WebConsumerDTO;
+import powerManager.WebRestController.DTO.WebProducerDTO;
+import powerManager.WebRestController.Service.WebConsumerService;
+import powerManager.WebRestController.Service.WebProducerService;
+import powerManager.WebRestController.Service.WebStateMachineService;
 
 import java.util.List;
 
@@ -19,40 +21,43 @@ import java.util.List;
 @RequestMapping("/api/v1/web")
 public class DeviceRestController {
 
-    private final StateMachine stateMachine;
+    private final WebConsumerService consumerService;
+    private final WebProducerService producerService;
+    private final WebStateMachineService stateMachineService;
 
     @Autowired
-    public DeviceRestController(StateMachine stateMachine) {
-        this.stateMachine = stateMachine;
+    public DeviceRestController(WebConsumerService consumerService, WebProducerService producerService, WebStateMachineService stateMachineService) {
+        this.consumerService = consumerService;
+        this.producerService = producerService;
+        this.stateMachineService = stateMachineService;
     }
 
     @GetMapping("/consumer")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public List<SM_Consumer> getConsumers(){return stateMachine.getConsumerList();
+    public List<WebConsumerDTO> getConsumers(){return consumerService.getAllConsumerDTO();
     }
 
     @GetMapping("/producer")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public List<SM_Producer> getProducers(){
-        return stateMachine.getProducerList();
-    }
+    public List<WebProducerDTO> getProducers(){return producerService.getAllProducerDTO();}
 
     @PostMapping("/Config/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public ResponseEntity<String>  setConfig(@PathVariable Long id){
-        return stateMachine.setConfigId(id);
+        return stateMachineService.setConfigId(id);
     }
+
     @PostMapping("/Command/{command}")
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Parameter(description = "Set boolean 'true' to start controller. Set boolean 'false' to stop controller")
-    public ResponseEntity<String> setConfig(@PathVariable boolean command){
-        return stateMachine.setCommandRun(command);
+    public ResponseEntity<String> setCommand(@PathVariable boolean command){
+        return stateMachineService.setCommand(command);
     }
 
     @GetMapping("/status")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public String getControllerStatus(){
-        return stateMachine.getActual_State().toString();
+        return stateMachineService.getActualState();
     }
 
 

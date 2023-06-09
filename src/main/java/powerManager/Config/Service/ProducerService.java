@@ -51,12 +51,20 @@ public class ProducerService {
 
     public ProducerDTO getProducerDTO(Long producerId){
         ProducerConfig producer = producerRepository.findById(producerId)
-                .orElseThrow(()-> new ProducerNotFoundException("Get not succesfull: producer with id =" + producerId + " not found"));;
+                .orElseThrow(()-> new ProducerNotFoundException("Get not succesfull: producer with id =" + producerId + " not found"));
         return ProducerToDTO.fromDomain(producer);
     }
 
     public List<ProducerDTO> getAllProducerWithConfigId(Long configId){
         List<ProducerConfig> allProducer = producerRepository.findProducersByConfigurationsId(configId);
+        List<ProducerDTO> allProducerDTO = new ArrayList<>();
+        for( ProducerConfig producer : allProducer){
+            allProducerDTO.add(ProducerToDTO.fromDomain(producer));
+        }
+        return allProducerDTO;
+    }
+    public List<ProducerDTO> getAllProducerDTO(){
+        List<ProducerConfig> allProducer  = producerRepository.findAll();
         List<ProducerDTO> allProducerDTO = new ArrayList<>();
         for( ProducerConfig producer : allProducer){
             allProducerDTO.add(ProducerToDTO.fromDomain(producer));
