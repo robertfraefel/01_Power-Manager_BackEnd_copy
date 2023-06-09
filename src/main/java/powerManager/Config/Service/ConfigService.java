@@ -88,9 +88,15 @@ public class ConfigService {
     public void deleteConsumer(Long configId,Long consumerId){
         Config config = configRepository.findById(configId).orElseThrow();
         ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
-        config.deleteConsumer(consumer);
+        config.deleteConsumerFromConfig(consumer);
         configRepository.save(config);
+    }
 
+    public void deleteProducer(Long configId,Long producerId){
+        Config config = configRepository.findById(configId).orElseThrow();
+        ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
+        config.deleteProducerFromConfig(producer);
+        configRepository.save(config);
     }
 
 }

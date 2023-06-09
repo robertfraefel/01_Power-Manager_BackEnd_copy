@@ -4,6 +4,9 @@ import lombok.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import powerManager.Config.DTO.ConsumerDTO;
+import powerManager.Config.DTO.ConsumerToDTO;
+import powerManager.Config.Entities.ConsumerConfig;
 import powerManager.Config.Entities.ProducerConfig;
 import powerManager.Config.Repositories.ProducerRepository;
 import powerManager.Config.DTO.ProducerDTO;
@@ -57,6 +60,14 @@ public class ProducerService {
 
     public List<ProducerDTO> getAllProducerWithConfigId(Long configId){
         List<ProducerConfig> allProducer = producerRepository.findProducersByConfigurationsId(configId);
+        List<ProducerDTO> allProducerDTO = new ArrayList<>();
+        for( ProducerConfig producer : allProducer){
+            allProducerDTO.add(ProducerToDTO.fromDomain(producer));
+        }
+        return allProducerDTO;
+    }
+    public List<ProducerDTO> getAllProducerDTO(){
+        List<ProducerConfig> allProducer  = producerRepository.findAll();
         List<ProducerDTO> allProducerDTO = new ArrayList<>();
         for( ProducerConfig producer : allProducer){
             allProducerDTO.add(ProducerToDTO.fromDomain(producer));

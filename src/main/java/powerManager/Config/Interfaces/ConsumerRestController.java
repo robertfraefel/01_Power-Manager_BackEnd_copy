@@ -24,13 +24,17 @@ public class ConsumerRestController {
     public String addConsumer(@RequestBody ConsumerDTO newConsumer){
         return consumerService.addConsumerDTO(newConsumer);
     }
+    @GetMapping("")
+    public List<ConsumerDTO> getAllConsumer(){
+        return consumerService.getAllConsumerDTO();
+    }
     @GetMapping("/{consumerId}")
     public ConsumerDTO getConsumer(@PathVariable Long consumerId){
         return consumerService.getConsumerDTO(consumerId);
     }
 
     @GetMapping("/config/{configId}")
-    public List<ConsumerDTO> getAllConsumer(@PathVariable Long configId){
-        return consumerService.getAllConsumerDTO(configId);
+    public List<ConsumerDTO> getAllConsumerWithConfigId(@PathVariable Long configId){
+        return consumerService.getAllConsumerWithConfigId(configId);
     }
 }
