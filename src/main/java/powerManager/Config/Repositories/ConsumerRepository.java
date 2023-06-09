@@ -10,5 +10,5 @@ import java.util.List;
 public interface ConsumerRepository  extends JpaRepository<ConsumerConfig, Long> {
     //ConsumerConfig findById(long id);
     List<ConsumerConfig> findConsumersByConfigurationsId(long id);
-};
+}
 

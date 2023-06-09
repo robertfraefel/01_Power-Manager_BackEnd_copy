@@ -3,8 +3,6 @@ package powerManager.Controller.StateMachine;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Controller;
 import powerManager.Config.Entities.ConsumerConfig;
@@ -63,20 +61,11 @@ public class StateMachine {
     @Scheduled(fixedRate = 5000)
     public void updateState() {
         System.out.println(actual_State);
-        switch (actual_State){
-            case WAIT:
-                StateWait();
-                break;
-            case INIT:
-                StateInit();
-                break;
-            case RUNNING:
-                StateRunning();
-                break;
-            case STOPPED:
-                StateStopped();
-                break;
-
+        switch (actual_State) {
+            case WAIT -> StateWait();
+            case INIT -> StateInit();
+            case RUNNING -> StateRunning();
+            case STOPPED -> StateStopped();
         }
     }
     private void StateWait(){
@@ -135,34 +124,4 @@ public class StateMachine {
     private void StateStopped(){
         actual_State = State.WAIT;
     }
-    /*public ResponseEntity<String> setConfigId(Long id){
-        if(!this.commandRun) {
-            boolean configExists = configRepository.findById(id).isPresent();
-            if (configExists) {
-                this.configId = id;
-                return ResponseEntity.status(HttpStatus.OK).body("ID " + id + " activated");
-            } else {
-                this.configId = 0L;
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID " + id + " not found");
-            }
-        }
-        else {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Controller already running. Stop controller to activate new configuration");
-        }
-    }*/
-    /*public ResponseEntity<String> setCommandRun(boolean command){
-        if (command) {
-            if (this.configId > 0) {
-                this.commandRun = true;
-                return ResponseEntity.status(HttpStatus.OK).body("OK");
-            } else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No config loaded");
-            }
-        }
-        else{
-            this.commandRun = false;
-            return ResponseEntity.status(HttpStatus.OK).body("OK");
-        }
-    }*/
-
 }

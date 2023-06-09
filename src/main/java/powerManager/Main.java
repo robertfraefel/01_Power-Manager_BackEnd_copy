@@ -4,7 +4,6 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.ApplicationContext;
 import org.springframework.core.env.Environment;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import powerManager.Util.HasLogger;
@@ -18,8 +17,7 @@ public class Main implements HasLogger {
     @Autowired
     private Environment env;
 
-    public static void main(String[] args) {
-        ApplicationContext context = SpringApplication.run(Main.class, args);
+    public static void main(String[] args) {SpringApplication.run(Main.class, args);
     }
     @PostConstruct
     public void showActiveProfile() {

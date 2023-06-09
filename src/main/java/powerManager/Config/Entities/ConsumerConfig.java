@@ -3,13 +3,9 @@ package powerManager.Config.Entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.awt.print.Book;
 import java.util.HashSet;
 import java.util.Set;
 
-import static jakarta.persistence.CascadeType.DETACH;
-import static jakarta.persistence.CascadeType.PERSIST;
 
 //LOMBOK
 @NoArgsConstructor

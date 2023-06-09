@@ -3,7 +3,6 @@ package powerManager.Config.Interfaces;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
-import powerManager.Config.DTO.ConsumerDTO;
 import powerManager.Config.DTO.ProducerDTO;
 import powerManager.Config.Service.ProducerService;
 
