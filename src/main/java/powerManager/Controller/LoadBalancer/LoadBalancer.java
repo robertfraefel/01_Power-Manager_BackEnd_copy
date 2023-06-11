@@ -12,6 +12,22 @@ import java.util.List;
 
 import static powerManager.Constants.Constants.switchingThreshold;
 
+/**
+ *<h1>Loadbalancer</h1>
+ * Balances the available power
+ * <br>
+ * <br>
+ * <b>NOTE: Decisions made by</b>
+ * <pre>
+ *  - Priority
+ *  - Minimum runtime
+ *
+ *  </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   11.06.2023
+ */
 @Controller
 public class LoadBalancer {
 
@@ -25,23 +41,39 @@ public class LoadBalancer {
         this.ioBrokerProducerService = ioBrokerProducerService;
     }
 
+    /**
+     * Calculate the total available power of all producer devices
+     * @param producerList List of all producers
+     * @return Total power of all producers
+     */
     private Integer calculateTotalAvailablePower(List<SM_Producer> producerList){
         Integer power = 0;
         for(SM_Producer producer : producerList){
-            power += producer.getActualPower();
-
+            if(producer.getActualPower() != null) {
+                power += producer.getActualPower();
+            }
         }
         return power;
     }
+
+    /**
+     * Calculate the total expected consumption of all consumer devices
+     * @param ConsumerList List of all consumers
+     * @return Total expected consumption of all consumer devices
+     */
     private Integer calculateTotalExpectedConsumption(List<SM_Consumer> ConsumerList){
         Integer expectedConsumption = 0;
         for(SM_Consumer consumer : ConsumerList){
             expectedConsumption += consumer.getExpectedConsumption();
-
         }
         return expectedConsumption;
     }
-    public void setActualConsumption(List<SM_Consumer> consumerList){
+
+    /**
+     * Get the actual consumption of every consumer in the consumerList
+     * @param consumerList List of all consumers
+     */
+    public void getActualConsumption(List<SM_Consumer> consumerList){
         for (SM_Consumer smConsumer : consumerList) {
             smConsumer
                     .setActualConsumption(
@@ -52,6 +84,11 @@ public class LoadBalancer {
 
         }
     }
+
+    /**
+     * Check the actual consumption of every device to determine if the device is "on" of "off"
+     * @param consumerList List of all consumers
+     */
     public void setActualStatus(List<SM_Consumer> consumerList){
         for (SM_Consumer smConsumer : consumerList) {
             if(smConsumer.getActualConsumption() != null && smConsumer.getActualConsumption()> switchingThreshold ) {
@@ -61,6 +98,11 @@ public class LoadBalancer {
             }
         }
     }
+
+    /**
+     * Get the actual power of every producer in the producerList
+     * @param producerList List of all producers
+     */
     public void getActualPower(List<SM_Producer> producerList){
         for (SM_Producer smProducer : producerList) {
             smProducer
@@ -72,6 +114,12 @@ public class LoadBalancer {
 
         }
     }
+
+    /**
+     * Balances the available power
+     * @param producerList List of all producers
+     * @param consumerList List of all consumers
+     */
     public void powerBalancing(List<SM_Producer> producerList, List<SM_Consumer> consumerList ){
         Integer totalPower = calculateTotalAvailablePower(producerList);
         Integer expectedConsumption = calculateTotalExpectedConsumption(consumerList);

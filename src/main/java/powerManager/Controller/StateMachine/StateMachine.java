@@ -113,7 +113,7 @@ public class StateMachine {
     }
     private void StateRunning() {
         if (commandRun) {
-            loadBalancer.setActualConsumption(consumerList);
+            loadBalancer.getActualConsumption(consumerList);
             loadBalancer.setActualStatus(consumerList);
             loadBalancer.getActualPower(producerList);
             loadBalancer.powerBalancing(producerList,consumerList);

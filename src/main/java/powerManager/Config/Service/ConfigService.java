@@ -16,7 +16,20 @@ import powerManager.Config.Repositories.ProducerRepository;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ *<h1>Config service</h1>
+ * Handles the the configurations. Configurations can be added and deleted
+ * <br>
+ * Producer and consumer can be assigned to a configuration
+ * <br>
+ * <br>
+ * <b>NOTE: Configurations will be stored at the database</b>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   11.06.2023
+ */
 
 //LOMBOK
 @NoArgsConstructor

@@ -1,16 +1,3 @@
-//*******************************************************************
-// Power Manager
-//
-// Description:
-// Controller to balance the remaining solarpower
-//
-// © Power-Manager Team:
-//      Fraefel Robert
-//      Steiner Daniel
-//      Bartholdi Andreas
-//*******************************************************************
-
-
 package powerManager;
 
 import jakarta.annotation.PostConstruct;
@@ -22,7 +9,21 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import powerManager.Util.HasLogger;
 import java.util.Arrays;
 
-
+/**
+ *<h1>Power-Manager for SmartHome application</h1>
+ *
+ * <br>
+ * <br>
+ * <b>NOTE:</b>
+ * <pre>
+ *  -
+ *
+ *  </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   11.06.2023
+ */
 @SpringBootApplication
 @EnableScheduling
 public class Main implements HasLogger {
