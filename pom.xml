@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>Configuration_Test</artifactId>
+	<artifactId>PowerManager</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>JSON_Demo</name>
 	<description>JSON_Demo</description>
