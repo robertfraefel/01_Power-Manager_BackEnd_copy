@@ -31,3 +31,4 @@ build/
 
 ### VS Code ###
 .vscode/
+/Doc/PowerManager_DataFlow_SQL.png
