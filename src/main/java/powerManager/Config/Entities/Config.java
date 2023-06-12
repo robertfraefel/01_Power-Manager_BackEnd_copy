@@ -23,7 +23,6 @@ public class Config {
     @Column(name = "name")
     private String name;
 
-    //@ManyToMany(fetch = FetchType.EAGER)
     @ManyToMany(fetch = FetchType.EAGER,
             cascade =
                     {
@@ -38,7 +37,6 @@ public class Config {
     )
     private Set<ConsumerConfig> consumerList = new HashSet<>();
 
-   //@ManyToMany(fetch = FetchType.EAGER)
     @ManyToMany(fetch = FetchType.EAGER,
             cascade =
                     {
@@ -53,6 +51,20 @@ public class Config {
     )
     private Set<ProducerConfig> producerList = new HashSet<>();
 
+    @ManyToMany(fetch = FetchType.EAGER,
+            cascade =
+                    {
+                            CascadeType.DETACH,
+                            CascadeType.MERGE,
+                            CascadeType.REFRESH,
+                            CascadeType.PERSIST
+                    })
+    @JoinTable(name = "config_houseConsumption",
+            joinColumns = @JoinColumn(name = "configurationID"),
+            inverseJoinColumns = @JoinColumn(name = "houseConsumptionID")
+    )
+    private Set<HouseConsumptionConfig> houseConsumptionList = new HashSet<>();
+
     public Config(Long id, String name) {
         this.id = id;
         this.name = name;
@@ -61,10 +73,15 @@ public class Config {
 
     public void addProducer(ProducerConfig producer){producerList.add(producer);}
 
+    public void addHouseConsumption(HouseConsumptionConfig houseConsumption){houseConsumptionList.add(houseConsumption);}
+
     public void deleteConsumerFromConfig(ConsumerConfig consumer){
         consumerList.removeIf(c -> c.getId().equals(consumer.getId()));}
 
     public void deleteProducerFromConfig(ProducerConfig producer){
         consumerList.removeIf(p -> p.getId().equals(producer.getId()));}
+
+    public void deleteHouseConsumptionFromConfig(HouseConsumptionConfig houseConsumption){
+        houseConsumptionList.removeIf(h -> h.getId().equals(houseConsumption.getId()));}
 
 }

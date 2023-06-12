@@ -3,8 +3,10 @@ package powerManager.Controller.LoadBalancer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import powerManager.Controller.IoBroker.Service.IoBrokerConsumerService;
+import powerManager.Controller.IoBroker.Service.IoBrokerHouseConsumptionService;
 import powerManager.Controller.IoBroker.Service.IoBrokerProducerService;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
+import powerManager.Controller.StateMachine.Model.SM_HouseConsumption;
 import powerManager.Controller.StateMachine.Model.SM_Producer;
 import powerManager.Controller.StateMachine.Model.SortPriority;
 
@@ -33,24 +35,33 @@ public class LoadBalancer {
 
     private final IoBrokerConsumerService ioBrokerConsumerService;
     private final IoBrokerProducerService ioBrokerProducerService;
+    private final IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService;
 
     @Autowired
     public LoadBalancer(IoBrokerConsumerService ioBrokerConsumerService,
-                        IoBrokerProducerService ioBrokerProducerService){
+                        IoBrokerProducerService ioBrokerProducerService,
+                        IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService){
         this.ioBrokerConsumerService = ioBrokerConsumerService;
         this.ioBrokerProducerService = ioBrokerProducerService;
+        this.ioBrokerHouseConsumptionService = ioBrokerHouseConsumptionService;
     }
 
     /**
-     * Calculate the total available power of all producer devices
+     * Calculate the total available power of all producer devices and subtract the actual consumption of the house
      * @param producerList List of all producers
-     * @return Total power of all producers
+     * @param houseConsumptionList List of house consumption devices
+     * @return Total available power
      */
-    private Integer calculateTotalAvailablePower(List<SM_Producer> producerList){
+    private Integer calculateTotalAvailablePower(List<SM_Producer> producerList, List<SM_HouseConsumption> houseConsumptionList){
         Integer power = 0;
         for(SM_Producer producer : producerList){
             if(producer.getActualPower() != null) {
                 power += producer.getActualPower();
+            }
+        }
+        for(SM_HouseConsumption houseConsumption : houseConsumptionList){
+            if(houseConsumption.getTotalConsumption() != null) {
+                power -= houseConsumption.getTotalConsumption();
             }
         }
         return power;
@@ -84,7 +95,21 @@ public class LoadBalancer {
 
         }
     }
+    /**
+     * Get the actual consumption of every consumer in the consumerList
+     * @param houseConsumptionList List of all consumers
+     */
+    public void getTotalHouseConsumption(List<SM_HouseConsumption> houseConsumptionList){
+        for (SM_HouseConsumption smHouseConsumption : houseConsumptionList) {
+            smHouseConsumption
+                    .setTotalConsumption(
+                            ioBrokerHouseConsumptionService
+                                    .getHouseConsumption(
+                                            smHouseConsumption
+                                                    .getURL_totalConsumption()));
 
+        }
+    }
     /**
      * Check the actual consumption of every device to determine if the device is "on" of "off"
      * @param consumerList List of all consumers
@@ -120,8 +145,8 @@ public class LoadBalancer {
      * @param producerList List of all producers
      * @param consumerList List of all consumers
      */
-    public void powerBalancing(List<SM_Producer> producerList, List<SM_Consumer> consumerList ){
-        Integer totalPower = calculateTotalAvailablePower(producerList);
+    public void powerBalancing(List<SM_Producer> producerList, List<SM_Consumer> consumerList, List<SM_HouseConsumption> houseConsumptionList){
+        Integer totalPower = calculateTotalAvailablePower(producerList, houseConsumptionList );
         Integer expectedConsumption = calculateTotalExpectedConsumption(consumerList);
         Integer remainingPower = totalPower;
 

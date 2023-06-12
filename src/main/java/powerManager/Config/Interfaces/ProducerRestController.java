@@ -29,6 +29,7 @@ public class ProducerRestController {
     public List<ProducerDTO> getAllProducer(){
         return producerService.getAllProducerDTO();
     }
+
     @GetMapping("{producerId}")
     public ProducerDTO getProducer(@PathVariable Long producerId){
         return producerService.getProducerDTO(producerId);

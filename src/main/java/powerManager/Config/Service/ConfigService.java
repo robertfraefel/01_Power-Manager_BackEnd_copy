@@ -2,20 +2,26 @@ package powerManager.Config.Service;
 
 import lombok.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import powerManager.Config.DTO.ConfigDTO;
+import powerManager.Config.DTO.ConfigToDTO;
 import powerManager.Config.Entities.Config;
 import powerManager.Config.Entities.ConsumerConfig;
+import powerManager.Config.Entities.HouseConsumptionConfig;
 import powerManager.Config.Entities.ProducerConfig;
-import powerManager.Config.Exception.ConfigAlreadyExistsException;
-import powerManager.Config.Exception.ConfigNotFoundException;
+import powerManager.Config.Exception.*;
 import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Config.Repositories.ConsumerRepository;
+import powerManager.Config.Repositories.HouseConsumptionRepository;
 import powerManager.Config.Repositories.ProducerRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 /**
  *<h1>Config service</h1>
  * Handles the the configurations. Configurations can be added and deleted
@@ -42,74 +48,126 @@ public class ConfigService {
     private ConfigRepository configRepository;
     private ConsumerRepository consumerRepository;
     private ProducerRepository producerRepository;
+    private HouseConsumptionRepository houseConsumptionRepository;
 
     @Autowired
-    public ConfigService(ConfigRepository configRepository, ConsumerRepository consumerRepository, ProducerRepository producerRepository) {
+    public ConfigService(ConfigRepository configRepository, ConsumerRepository consumerRepository, ProducerRepository producerRepository, HouseConsumptionRepository houseConsumptionRepository) {
         this.configRepository = configRepository;
         this.consumerRepository = consumerRepository;
         this.producerRepository = producerRepository;
+        this.houseConsumptionRepository = houseConsumptionRepository;
     }
 
-    public String addConfig(Config config) {
+    public ResponseEntity<?> addConfig(Config config) {
 
         boolean configExists = configRepository.findById(config.getId()).isPresent();
         if(configExists){
-            throw new ConfigAlreadyExistsException("Configuration ID already exists");
+            return ResponseEntity.badRequest().body("Configuration ID already exists");
+            //throw new ConfigAlreadyExistsException("Configuration ID already exists");
         }
         configRepository.save(config);
-        return "Configuration added";
-
+        return ResponseEntity.ok(config);
     }
 
-    public String addConfigDTO(ConfigDTO configDTO) {
+    public ResponseEntity<?> addConfigDTO(ConfigDTO configDTO) {
         return addConfig(new Config(
-                configDTO.getId(),
-                configDTO.getName()
-                )
+                    configDTO.getId(),
+                    configDTO.getName()
+                    )
         );
     }
 
-    public ConfigDTO getConfigDTO(Long configId){
+    public ResponseEntity<ConfigDTO> getConfigDTO(Long configId){
         Config config = configRepository.findById(configId)
-                .orElseThrow(()-> new ConfigNotFoundException("Get not succesfull: config with id =" + configId + " not found"));
-        return new ConfigDTO(config.getId(), config.getName());
+                .orElseThrow(()-> new ConfigNotFoundException("Get not successful: config with id =" + configId + " not found"));
+        return ResponseEntity.ok(new ConfigDTO(config.getId(), config.getName()));
     }
 
-    public List<ConfigDTO> getAllConfigDTO(){
+    public ResponseEntity<List<ConfigDTO>> getAllConfigDTO(){
         List<Config> allConfigs = configRepository.findAll();
         List<ConfigDTO> allConfigDTO = new ArrayList<>();
         for(Config config : allConfigs) {
             allConfigDTO.add(new ConfigDTO(config.getId(), config.getName()));
         }
-        return allConfigDTO;
+        return ResponseEntity.ok(allConfigDTO);
     }
 
-    public void addConsumer(Long configId, Long consumerId){
-        Config config = configRepository.findById(configId).orElseThrow();
-        ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
+    public ResponseEntity<?> addConsumer(Long configId, Long consumerId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Add consumer not successful: config with id = " + configId + " not found"));
+        ConsumerConfig consumer = consumerRepository.findById(consumerId)
+                .orElseThrow(() -> new ConsumerNotFoundException("Add consumer not successful: consumer with id = " + consumerId + " not found"));
         config.addConsumer(consumer);
         configRepository.save(config);
+        return new ResponseEntity<>( HttpStatus.OK);
     }
 
-    public void addProducer(Long configId, Long producerId){
-        Config config = configRepository.findById(configId).orElseThrow();
-        ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
+    public ResponseEntity<?> addProducer(Long configId, Long producerId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Add producer not successful: config with id = " + configId + " not found"));
+        ProducerConfig producer = producerRepository.findById(producerId)
+                .orElseThrow(() -> new ProducerNotFoundException("Add producer not successful: producer with id = " + producerId + " not found"));
         config.addProducer(producer);
         configRepository.save(config);
+        return new ResponseEntity<>( HttpStatus.OK);
     }
 
-    public void deleteConsumer(Long configId,Long consumerId){
-        Config config = configRepository.findById(configId).orElseThrow();
-        ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
+    public ResponseEntity<?> addHouseConsumption(Long configId, Long houseConsumptionId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Add house consumption not successful: config with id = " + configId + " not found"));
+        HouseConsumptionConfig houseConsumption = houseConsumptionRepository.findById(houseConsumptionId)
+                .orElseThrow(()-> new HouseConsumptionNotFoundException("Add house consumption not successful: house consumption with id = " + houseConsumptionId + " not found"));
+        config.addHouseConsumption(houseConsumption);
+        configRepository.save(config);
+        return new ResponseEntity<>( HttpStatus.OK);
+    }
+
+    public ResponseEntity<?> deleteConsumer(Long configId,Long consumerId){
+            Config config = configRepository.findById(configId)
+                    .orElseThrow(()-> new ConfigNotFoundException("Delete consumer not successful: config with id = " + configId + " not found"));
+        ConsumerConfig consumer = consumerRepository.findById(consumerId)
+                .orElseThrow(() -> new ConsumerNotFoundException("Delete consumer not successful: consumer with id = " + consumerId + " not found"));
         config.deleteConsumerFromConfig(consumer);
         configRepository.save(config);
+        return new ResponseEntity<>( HttpStatus.OK);
     }
 
-    public void deleteProducer(Long configId,Long producerId){
-        Config config = configRepository.findById(configId).orElseThrow();
-        ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
+    public ResponseEntity<?> deleteProducer(Long configId,Long producerId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Delete producer not successful: config with id = " + configId + " not found"));
+        ProducerConfig producer = producerRepository.findById(producerId)
+                .orElseThrow(() -> new ProducerNotFoundException("Delete producer not successful: producer with id = " + producerId + " not found"));
         config.deleteProducerFromConfig(producer);
         configRepository.save(config);
+        return new ResponseEntity<>( HttpStatus.OK);
     }
+
+    public ResponseEntity<?> deleteHouseConsumption(Long configId,Long houseConsumptionId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Delete House consumption not successful: config with id = " + configId + " not found"));
+        HouseConsumptionConfig houseConsumption = houseConsumptionRepository.findById(houseConsumptionId)
+                .orElseThrow(()-> new HouseConsumptionNotFoundException("Delete house consumption not successful: house consumption with id = " + houseConsumptionId + " not found"));
+        config.deleteHouseConsumptionFromConfig(houseConsumption);
+        configRepository.save(config);
+        return new ResponseEntity<>( HttpStatus.OK);
+    }
+
+    public ResponseEntity<?> updateConfig(Long ConfigId, ConfigDTO configDTO){
+           if(configDTO.getId() != null && !configDTO.getId().equals(ConfigId))
+            return new ResponseEntity<>( "Path variable of id is not equal to config id",HttpStatus.CONFLICT );
+
+           Optional<Config> maybeConfig = configRepository.findById(ConfigId);
+        if ( maybeConfig.isEmpty() )
+                return new ResponseEntity<>( "Unable to update config with given id " + ConfigId,HttpStatus.NOT_FOUND );
+
+        Config config = new Config(
+                                configDTO.getId(),
+                                configDTO.getName());
+
+        configRepository.save(config);
+
+        return ResponseEntity.ok(ConfigToDTO.fromDomain(config));
+    }
+
 
 }
