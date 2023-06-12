@@ -14,12 +14,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 public class ConfigServiceTest {
-    private final ConfigService configService;
+    private final ConfigService configService = new ConfigService();
 
-    @Autowired
-    public ConfigServiceTest(ConfigService configService) {
-        this.configService = configService;
-    }
+
 
     @Test
     void addConfig() throws Exception{
