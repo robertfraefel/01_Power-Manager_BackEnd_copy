@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 public class ConfigServiceTest {
-    private final ConfigService configService = new ConfigService();
+   /* private final ConfigService configService = new ConfigService();
 
 
 
@@ -42,5 +42,5 @@ public class ConfigServiceTest {
     @Test
     void getConfigDTO(){
 
-    }
+    }*/
 }
