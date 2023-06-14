@@ -1,14 +1,32 @@
-# Use a base image with Java 11 installed
-FROM adoptopenjdk:11-jdk-hotspot
+# Use an official Maven image as the base image
+FROM maven:3.8.3-openjdk-17-slim AS build
 
-# Set the working directory in the container
+# Set the working directory
 WORKDIR /app
 
-# Copy the compiled JAR file into the container
-COPY .mvn/wrapper/maven-wrapper.jar .
+# Copy the pom.xml file to the container
+COPY pom.xml .
 
-# Expose the port that the application listens on
+# Download the project dependencies
+RUN mvn dependency:go-offline -B
+
+# Copy the source code to the container
+COPY src ./src
+
+# Build the application JAR file
+RUN mvn package -DskipTests
+
+# Create a new stage for the final image
+FROM openjdk:17-jdk-slim AS final
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the JAR file from the build stage to the final image
+COPY --from=build /app/target/*.jar ./app.jar
+
+# Expose port 8080
 EXPOSE 8080
 
-# Define the command to run the application
-CMD ["java", "-jar", "my-spring-app.jar"]
+# Set the command to run the application
+CMD ["java", "-jar", "app.jar"]
