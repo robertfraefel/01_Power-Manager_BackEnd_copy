@@ -23,6 +23,8 @@ import powerManager.Controller.StateMachine.Model.SM_Producer;
 import java.util.ArrayList;
 import java.util.List;
 
+import static powerManager.Constants.Constants.powerOffStatus;
+
 @Getter
 @Setter
 @Controller
@@ -71,7 +73,6 @@ public class StateMachine {
     }
     @Scheduled(fixedRate = 5000)
     public void updateState() {
-        System.out.println(actual_State);
         switch (actual_State) {
             case WAIT -> StateWait();
             case INIT -> StateInit();
@@ -100,7 +101,7 @@ public class StateMachine {
                                 consumer.getURL_powerOffCmd(),
                                 consumer.getURL_actualConsumption(),
                                 0,
-                                "off",
+                                powerOffStatus,
                                 System.currentTimeMillis()
                         )
                 );
@@ -114,7 +115,7 @@ public class StateMachine {
                                 producer.getURL_actualPower(),
                                 producer.getURL_actualConsumption(),
                                 0,
-                                "off"
+                                powerOffStatus
                         )
                 );
             }

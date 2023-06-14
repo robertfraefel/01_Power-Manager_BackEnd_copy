@@ -29,7 +29,10 @@ public class ProducerConfig {
     private String URL_actualPower;
     private String URL_actualConsumption;
 
-    public ProducerConfig(Long id, String name, String URL_actualPower, String URL_actualConsumption) {
+    public ProducerConfig(Long id,
+                          String name,
+                          String URL_actualPower,
+                          String URL_actualConsumption) {
         this.id = id;
         this.name = name;
         this.URL_actualPower = URL_actualPower;

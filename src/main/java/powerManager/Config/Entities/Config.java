@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 //LOMBOK
@@ -79,9 +80,36 @@ public class Config {
         consumerList.removeIf(c -> c.getId().equals(consumer.getId()));}
 
     public void deleteProducerFromConfig(ProducerConfig producer){
-        consumerList.removeIf(p -> p.getId().equals(producer.getId()));}
+        producerList.removeIf(p -> p.getId().equals(producer.getId()));}
 
     public void deleteHouseConsumptionFromConfig(HouseConsumptionConfig houseConsumption){
         houseConsumptionList.removeIf(h -> h.getId().equals(houseConsumption.getId()));}
+
+    public Boolean findConsumerFromConfig(ConsumerConfig consumer){
+        for(ConsumerConfig c : consumerList)
+        {
+            if (Objects.equals(c.getId(), consumer.getId()))
+                return true;
+        }
+        return false;
+    }
+
+    public Boolean findProducerFromConfig(ProducerConfig producer){
+        for(ProducerConfig p : producerList)
+        {
+            if (Objects.equals(p.getId(), producer.getId()))
+                return true;
+        }
+        return false;
+    }
+
+    public Boolean findHouseConsumptionFromConfig(HouseConsumptionConfig houseConsumption){
+        for(HouseConsumptionConfig h : houseConsumptionList)
+        {
+            if (Objects.equals(h.getId(), houseConsumption.getId()))
+                return true;
+        }
+        return false;
+    }
 
 }

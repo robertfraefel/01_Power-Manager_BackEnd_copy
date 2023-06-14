@@ -21,7 +21,7 @@ import java.io.IOException;
  * <br>
  * <br>
  * <b>NOTE:</b>
- *  Uses the Simple-api at the IO Broker (https://github.com/ioBroker/ioBroker.simple-api)
+ *  Uses the Simple-api at the IO Broker  (<a href="https://github.com/ioBroker/ioBroker.simple-api">Link to Github ioBroker.simple-api </a>)
  * <pre>
  *  - Endpoints URI must include the "get"
  *  - The parameter "val" is filtered of the response and sent back as return value
@@ -71,7 +71,7 @@ public class IoBrokerProducerService {
     /**
      * This method filters the answer and looks for the keyword val
      * @param responseBody Response from webClient
-     * @return
+     * @return Integer actual power of the producer device
      */
     private static Integer parseJsonAndFilter(String responseBody) {
         ObjectMapper objectMapper = new ObjectMapper();

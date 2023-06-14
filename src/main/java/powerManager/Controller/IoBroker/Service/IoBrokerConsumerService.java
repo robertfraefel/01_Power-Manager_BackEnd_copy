@@ -5,8 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
+import org.springframework.http.*;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.*;
@@ -20,15 +19,15 @@ import java.io.IOException;
  * <br>
  * <br>
  * <b>NOTE:</b>
- *  Uses the Simple-api at the IO Broker (https://github.com/ioBroker/ioBroker.simple-api)
+ *  Uses the Simple-api at the IO Broker (<a href="https://github.com/ioBroker/ioBroker.simple-api">Link to Github ioBroker.simple-api </a>)
  * <pre>
  *  - Endpoints URI must include the "get"
  *  - The parameter "val" is filtered of the response and sent back as return value
  *  </pre>
  *  © Power-Manager Team
- * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @author Fraefel Robert, Steiner Daniel,Bartholdi Andreas
  * @version 1.0
- * @since   11.06.2023
+ * @since 11.06.2023
  */
 
 @Service
@@ -42,8 +41,10 @@ public class IoBrokerConsumerService {
            .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
            .defaultHeader("apikey", "somekey").build();
 
-    Mono<String> responseMono;
-    Integer responseFromClient;
+    Mono<String> getResponseMono;
+    Mono<String> postResponseMono;
+    Integer getResponseFromClient;
+    Integer postResponseFromClient;
 
     /**
      * This method connect a Rest API from the IO Broker and get the actual consumption
@@ -51,25 +52,25 @@ public class IoBrokerConsumerService {
      * @return (Integer) actual Power
      */
     public Integer getActualConsumption(String uri) {
-        responseMono = webClient
+        getResponseMono = webClient
                 .get()
                 .uri(uri)
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
                 .bodyToMono(String.class);
 
-        responseMono.subscribe(response -> {
-            responseFromClient = parseJsonAndFilter(response);
+        getResponseMono.subscribe(response -> {
+            getResponseFromClient = parseJsonAndFilter(response);
           }, error -> {
               System.out.println("uri " + uri + " not reachable");
-            responseFromClient = -1;
+            getResponseFromClient = -1;
           });
-        return responseFromClient;
+        return getResponseFromClient;
     }
     /**
      * This method filters the answer and looks for the keyword val
      * @param responseBody response from WebClient
-     * @return
+     * @return Integer actual consumption of the consumer device
      */
     private static Integer parseJsonAndFilter(String responseBody) {
         ObjectMapper objectMapper = new ObjectMapper();
@@ -84,6 +85,26 @@ public class IoBrokerConsumerService {
         }
 
         return null;
+    }
+    /**
+     * This method send a command to the IO Broker
+     * @param uri URI as string of the endpoint
+     * @return (Integer) response as HTTPStatus
+     */
+    public Integer setPowerCommand(String uri) {
+        postResponseMono = webClient.post()
+                                    .uri(uri)
+                                    .retrieve()
+                                    .bodyToMono(String.class);
+
+        postResponseMono.subscribe(response -> {
+            postResponseFromClient = HttpStatus.OK.value();
+        }, error -> {
+            System.out.println("uri " + uri + " not reachable");
+            postResponseFromClient = HttpStatus.BAD_REQUEST.value();
+        });
+        return postResponseFromClient;
+
     }
 }
 

@@ -31,7 +31,9 @@ public class HouseConsumptionConfig {
     private String name;
     private String URL_totalConsumption;
 
-    public HouseConsumptionConfig(Long id, String name,String URL_totalConsumption) {
+    public HouseConsumptionConfig(Long id,
+                                  String name,
+                                  String URL_totalConsumption) {
         this.id = id;
         this.name = name;
         this.URL_totalConsumption = URL_totalConsumption;
