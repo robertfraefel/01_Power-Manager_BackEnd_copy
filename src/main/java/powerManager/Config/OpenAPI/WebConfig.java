@@ -1,0 +1,15 @@
+package powerManager.Config.OpenAPI;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**") // Adjust the path here if necessary
+                .allowedOrigins("http://localhost:4200") // Adjust allowed origins if necessary
+                .allowedMethods("GET", "POST", "PUT", "DELETE"); // Adjust allowed HTTP methods if necessary
+    }
+}
