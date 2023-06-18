@@ -8,6 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
+        // TODO: Add additional allowed Origin (our project's URL and Port)
         registry.addMapping("/api/**") // Adjust the path here if necessary
                 .allowedOrigins("http://localhost:4200") // Adjust allowed origins if necessary
                 .allowedMethods("GET", "POST", "PUT", "DELETE"); // Adjust allowed HTTP methods if necessary
