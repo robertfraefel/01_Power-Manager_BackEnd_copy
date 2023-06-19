@@ -16,7 +16,7 @@ import java.util.List;
 
 @Component
 @RestController
-@RequestMapping("/api/v1/config/consumer")
+@RequestMapping("/api/v1/consumer")
 public class ConsumerRestController {
 
     private final ConsumerService consumerService;
@@ -69,4 +69,27 @@ public class ConsumerRestController {
     public ResponseEntity<List<ConsumerDTO>> getAllConsumerWithConfigId(@PathVariable Long configId){
         return consumerService.getAllConsumerWithConfigId(configId);
     }
+
+    @Operation( summary = "Update a consumer" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Consumer updated",
+                    content = { @Content( mediaType = "application/json",
+                            schema = @Schema( implementation = ConsumerDTO.class ) ) } ),
+            @ApiResponse( responseCode = "400", description = "Invalid id",
+                    content = @Content )} )
+    @PutMapping("/{consumerId}")
+    public ResponseEntity<?> updateConsumer(@PathVariable long consumerId, @RequestBody ConsumerDTO Consumer){
+        return consumerService.updateConsumer(consumerId, Consumer);
+    }
+
+    @Operation( summary = "Delete a consumer" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Consumer deleted"),
+            @ApiResponse( responseCode = "400", description = "Consumer is still assigned to a configuration"),
+            @ApiResponse( responseCode = "404", description = "Consumer not found")} )
+    @DeleteMapping("/{consumerId}")
+    public ResponseEntity<?> deleteConsumer(@PathVariable long consumerId){
+        return consumerService.deleteConsumer(consumerId);
+    }
+
 }

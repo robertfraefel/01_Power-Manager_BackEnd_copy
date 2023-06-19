@@ -1,13 +1,19 @@
 package powerManager.WebRestController.Interfaces;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
+import powerManager.Config.DTO.ConfigDTO;
 import powerManager.WebRestController.DTO.WebConsumerDTO;
 import powerManager.WebRestController.DTO.WebProducerDTO;
 import powerManager.WebRestController.Service.WebConsumerService;
@@ -31,31 +37,48 @@ public class DeviceRestController {
         this.producerService = producerService;
         this.stateMachineService = stateMachineService;
     }
-
+    @Operation( summary = "Get all active consumers" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Consumers found",
+                    content = { @Content( mediaType = "application/json",
+                            schema = @Schema( implementation = WebConsumerDTO.class ) ) } ),
+            @ApiResponse( responseCode = "400", description = "Invalid id",
+                    content = @Content )} )
     @GetMapping("/consumer")
-    @ResponseStatus(HttpStatus.ACCEPTED)
     public List<WebConsumerDTO> getConsumers(){return consumerService.getAllConsumerDTO();
     }
-
+    @Operation( summary = "Get all active producers" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Producers found",
+                    content = { @Content( mediaType = "application/json",
+                            schema = @Schema( implementation = WebProducerDTO.class ) ) } ),
+            @ApiResponse( responseCode = "400", description = "Invalid id",
+                    content = @Content )} )
     @GetMapping("/producer")
-    @ResponseStatus(HttpStatus.ACCEPTED)
     public List<WebProducerDTO> getProducers(){return producerService.getAllProducerDTO();}
 
+    @Operation( summary = "Load config" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Config loaded"),
+            @ApiResponse( responseCode = "400", description = "Invalid id")} )
     @PostMapping("/Config/{id}")
-    @ResponseStatus(HttpStatus.ACCEPTED)
     public ResponseEntity<String>  setConfig(@PathVariable Long id){
         return stateMachineService.setConfigId(id);
     }
 
+    @Operation( summary = "Set RUN / STOP command" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Command retrieved"),
+            @ApiResponse( responseCode = "400", description = "Invalid command")} )
     @PostMapping("/Command/{command}")
-    @ResponseStatus(HttpStatus.ACCEPTED)
-    @Parameter(description = "Set boolean 'true' to start controller. Set boolean 'false' to stop controller")
-    public ResponseEntity<String> setCommand(@PathVariable boolean command){
+    @Parameter(name = "command", description = "Set boolean 'true' to start controller. Set boolean 'false' to stop controller")
+    public ResponseEntity<String> setCommand(@PathVariable Boolean command){
         return stateMachineService.setCommand(command);
     }
-
+    @Operation( summary = "Get status of controller" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Status sent")})
     @GetMapping("/status")
-    @ResponseStatus(HttpStatus.ACCEPTED)
     public String getControllerStatus(){
         return stateMachineService.getActualState();
     }

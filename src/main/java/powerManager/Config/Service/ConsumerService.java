@@ -2,9 +2,9 @@ package powerManager.Config.Service;
 
 import lombok.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 
 import powerManager.Config.DTO.ConsumerDTO;
 import powerManager.Config.DTO.ConsumerToDTO;
@@ -14,6 +14,7 @@ import powerManager.Config.Repositories.ConsumerRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 //LOMBOK
 @NoArgsConstructor
@@ -57,7 +58,7 @@ public class ConsumerService {
 
     public ResponseEntity<ConsumerDTO> getConsumerDTO(Long consumerId){
         ConsumerConfig consumer = consumerRepository.findById(consumerId)
-                .orElseThrow(()-> new ConsumerNotFoundException("Get not succesfull: consumer with id =" + consumerId + " not found"));
+                .orElseThrow(()-> new ConsumerNotFoundException("Get not successful: consumer with id =" + consumerId + " not found"));
         return ResponseEntity.ok(ConsumerToDTO.fromDomain(consumer));
     }
 
@@ -76,5 +77,38 @@ public class ConsumerService {
             allConsumerDTO.add(ConsumerToDTO.fromDomain(consumer));
         }
         return ResponseEntity.ok(allConsumerDTO);
+    }
+    public ResponseEntity<?> updateConsumer(Long consumerId, ConsumerDTO consumerDTO){
+        if(consumerDTO.getId() != null && !consumerDTO.getId().equals(consumerId))
+            return new ResponseEntity<>( "Path variable of id is not equal to consumer id", HttpStatus.CONFLICT );
+
+        Optional<ConsumerConfig> maybeConfig = consumerRepository.findById(consumerId);
+        if ( maybeConfig.isEmpty() )
+            return new ResponseEntity<>( "Unable to update consumer with given id " + consumerId,HttpStatus.NOT_FOUND );
+
+        ConsumerConfig consumer = new ConsumerConfig(
+                consumerDTO.getId(),
+                consumerDTO.getName(),
+                consumerDTO.getPriority(),
+                consumerDTO.getExpectedConsumption(),
+                consumerDTO.getMinRunTime(),
+                consumerDTO.getURL_powerOnCmd(),
+                consumerDTO.getURL_powerOffCmd(),
+                consumerDTO.getURL_actualConsumption()
+        );
+        consumerRepository.save(consumer);
+        return ResponseEntity.ok(ConsumerToDTO.fromDomain(consumer));
+    }
+    public ResponseEntity<?> deleteConsumer(Long consumerId){
+        Optional<ConsumerConfig> maybeConfig = consumerRepository.findById(consumerId);
+        if ( maybeConfig.isEmpty() )
+            return ResponseEntity.notFound().build();
+
+        ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
+        if(consumer.getConfigurations().isEmpty()){
+            consumerRepository.deleteById(consumerId);
+            return ResponseEntity.ok(ConsumerToDTO.fromDomain(consumer));
+        }
+        return ResponseEntity.badRequest().build();
     }
 }

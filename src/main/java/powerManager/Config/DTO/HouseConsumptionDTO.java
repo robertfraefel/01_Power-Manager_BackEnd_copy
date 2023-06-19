@@ -8,6 +8,7 @@ import lombok.*;
 @Setter
 @Getter
 @ToString
+
 public class HouseConsumptionDTO {
     private Long id;
     private String name;

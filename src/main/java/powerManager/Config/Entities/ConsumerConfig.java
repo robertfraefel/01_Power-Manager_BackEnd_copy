@@ -51,10 +51,4 @@ public class ConsumerConfig {
         this.URL_powerOffCmd = URL_powerOffCmd;
         this.URL_actualConsumption = URL_actualConsumption;
     }
-    @PreRemove
-    private void removeConfigAssociations() {
-        for (Config config : this.configurations) {
-            config.getConsumerList().remove(this);
-        }
-    }
 }
