@@ -2,6 +2,8 @@ package powerManager.Config.Service;
 
 import lombok.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import powerManager.Config.Entities.ProducerConfig;
@@ -12,6 +14,7 @@ import powerManager.Config.Exception.ProducerNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 //LOMBOK
 @NoArgsConstructor
@@ -70,5 +73,36 @@ public class ProducerService {
             allProducerDTO.add(ProducerToDTO.fromDomain(producer));
         }
         return allProducerDTO;
+    }
+
+    public ResponseEntity<?> updateProducer(Long producerId, ProducerDTO producerDTO){
+        if(producerDTO.getId() != null && !producerDTO.getId().equals(producerId))
+            return new ResponseEntity<>( "Path variable of id is not equal to producer id", HttpStatus.CONFLICT );
+
+        Optional<ProducerConfig> maybeConfig = producerRepository.findById(producerId);
+        if ( maybeConfig.isEmpty() )
+            return new ResponseEntity<>( "Unable to update producer with given id " + producerId,HttpStatus.NOT_FOUND );
+
+        ProducerConfig producer = new ProducerConfig(
+                producerDTO.getId(),
+                producerDTO.getName(),
+                producerDTO.getURL_actualPower(),
+                producerDTO.getURL_actualConsumption()
+        );
+        producerRepository.save(producer);
+        return ResponseEntity.ok(ProducerToDTO.fromDomain(producer));
+    }
+
+    public ResponseEntity<?> deleteProducer(Long producerId){
+        Optional<ProducerConfig> maybeConfig = producerRepository.findById(producerId);
+        if ( maybeConfig.isEmpty() )
+            return ResponseEntity.notFound().build();
+
+        ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
+        if(producer.getConfigurations().isEmpty()){
+            producerRepository.deleteById(producerId);
+            return ResponseEntity.ok(ProducerToDTO.fromDomain(producer));
+        }
+        return ResponseEntity.badRequest().build();
     }
 }

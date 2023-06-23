@@ -6,18 +6,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Controller;
 import powerManager.Config.Entities.ConsumerConfig;
+import powerManager.Config.Entities.HouseConsumptionConfig;
 import powerManager.Config.Entities.ProducerConfig;
 import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Config.Repositories.ConsumerRepository;
+import powerManager.Config.Repositories.HouseConsumptionRepository;
 import powerManager.Config.Repositories.ProducerRepository;
 import powerManager.Controller.IoBroker.Service.IoBrokerConsumerService;
+import powerManager.Controller.IoBroker.Service.IoBrokerHouseConsumptionService;
 import powerManager.Controller.IoBroker.Service.IoBrokerProducerService;
 import powerManager.Controller.LoadBalancer.LoadBalancer;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
+import powerManager.Controller.StateMachine.Model.SM_HouseConsumption;
 import powerManager.Controller.StateMachine.Model.SM_Producer;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static powerManager.Constants.Constants.powerOffStatus;
 
 @Getter
 @Setter
@@ -35,32 +41,38 @@ public class StateMachine {
     private final ConfigRepository configRepository;
     private final ConsumerRepository consumerRepository;
     private final ProducerRepository producerRepository;
+    private final HouseConsumptionRepository houseConsumptionRepository;
     private final IoBrokerConsumerService ioBrokerConsumerService;
     private final IoBrokerProducerService ioBrokerProducerService;
+    private final IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService;
     private final LoadBalancer loadBalancer;
 
     List<SM_Consumer> consumerList = new ArrayList<>();
     List<SM_Producer> producerList = new ArrayList<>();
+    List<SM_HouseConsumption> houseConsumptionList = new ArrayList<>();
 
     @Autowired
     public StateMachine(ConfigRepository configRepository,
                         ConsumerRepository consumerRepository,
                         ProducerRepository producerRepository,
+                        HouseConsumptionRepository houseConsumptionRepository,
                         IoBrokerConsumerService ioBrokerConsumerService,
                         IoBrokerProducerService ioBrokerProducerService,
+                        IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService,
                         LoadBalancer loadBalancer)
     {
         this.configRepository = configRepository;
         this.consumerRepository = consumerRepository;
         this.producerRepository = producerRepository;
+        this.houseConsumptionRepository = houseConsumptionRepository;
         this.ioBrokerConsumerService = ioBrokerConsumerService;
         this.ioBrokerProducerService = ioBrokerProducerService;
+        this.ioBrokerHouseConsumptionService = ioBrokerHouseConsumptionService;
         this.loadBalancer = loadBalancer;
         this.actual_State = State.WAIT;  //Start state
     }
     @Scheduled(fixedRate = 5000)
     public void updateState() {
-        System.out.println(actual_State);
         switch (actual_State) {
             case WAIT -> StateWait();
             case INIT -> StateInit();
@@ -76,6 +88,7 @@ public class StateMachine {
     }
     private void StateInit() {
         if (commandRun) {
+            consumerList.clear();
             List<ConsumerConfig> allConsumer = consumerRepository.findConsumersByConfigurationsId(configId);
             for (ConsumerConfig consumer : allConsumer) {
                 consumerList.add(
@@ -89,11 +102,12 @@ public class StateMachine {
                                 consumer.getURL_powerOffCmd(),
                                 consumer.getURL_actualConsumption(),
                                 0,
-                                "off",
-                                System.currentTimeMillis()
+                                powerOffStatus,
+                                0L
                         )
                 );
             }
+            producerList.clear();
             List<ProducerConfig> allProducer = producerRepository.findProducersByConfigurationsId(configId);
             for (ProducerConfig producer : allProducer) {
                 producerList.add(
@@ -103,7 +117,18 @@ public class StateMachine {
                                 producer.getURL_actualPower(),
                                 producer.getURL_actualConsumption(),
                                 0,
-                                "off"
+                                powerOffStatus
+                        )
+                );
+            }
+            List<HouseConsumptionConfig> allHouseConsumption = houseConsumptionRepository.findHouseConsumptionByConfigurationsId(configId);
+            for (HouseConsumptionConfig houseConsumption : allHouseConsumption) {
+                houseConsumptionList.add(
+                        new SM_HouseConsumption(
+                                houseConsumption.getId(),
+                                houseConsumption.getName(),
+                                houseConsumption.getURL_totalConsumption(),
+                                0
                         )
                 );
             }
@@ -116,7 +141,8 @@ public class StateMachine {
             loadBalancer.getActualConsumption(consumerList);
             loadBalancer.setActualStatus(consumerList);
             loadBalancer.getActualPower(producerList);
-            loadBalancer.powerBalancing(producerList,consumerList);
+            loadBalancer.getTotalHouseConsumption(houseConsumptionList);
+            loadBalancer.powerBalancing(producerList,consumerList, houseConsumptionList);
 
         }
         else actual_State = State.STOPPED;

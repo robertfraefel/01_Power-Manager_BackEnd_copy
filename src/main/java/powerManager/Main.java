@@ -27,6 +27,8 @@ import java.util.Arrays;
 @SpringBootApplication
 @EnableScheduling
 public class Main implements HasLogger {
+    String openApiInfo;
+    String h2ConsoleInfo;
 
     @Autowired
     private Environment env;
@@ -41,12 +43,12 @@ public class Main implements HasLogger {
     public void showOpenApiInfo() {
         boolean hasDevProfile = Arrays.asList(env.getActiveProfiles()).contains("dev");
         String applicationName = env.getProperty("spring.application.name");
-        String openApiInfo="";
+        openApiInfo="";
 
         if (hasDevProfile) {
             openApiInfo = """
                          http://localhost:8080/v3/api-docs
-                         http://localhost:8080/v3/api-docs.yaml -> yaml file is downloaded -> 
+                         http://localhost:8080/v3/api-docs.yaml -> yaml file is downloaded ->\s
                         https://editor.swagger.io/
                          http://localhost:8080/swagger-ui.html\s
                          """;
@@ -58,10 +60,10 @@ public class Main implements HasLogger {
     @PostConstruct
     public void showH2Info() {
         boolean hasH2Database = Arrays.asList(env.getActiveProfiles()).contains("h2");
-        String h2ConsoleInfo="";
+        h2ConsoleInfo="";
 
         if (hasH2Database) {
-            h2ConsoleInfo= "http://localhost:8080/h2-console " + "" +
+            h2ConsoleInfo= "http://localhost:8080/h2-console " + " " +
                     "-> mit Generic H2 (Embedded), org.h2.Driver, jdbc:h2:mem:testdb und sa \n";
 
             System.out.println(h2ConsoleInfo + "\n");

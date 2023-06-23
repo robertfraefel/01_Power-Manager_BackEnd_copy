@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
+import powerManager.Controller.StateMachine.Model.SortPriority;
 import powerManager.Controller.StateMachine.StateMachine;
 import powerManager.WebRestController.DTO.WebConsumerDTO;
 import powerManager.WebRestController.DTO.WebConsumerToDTO;
@@ -33,6 +34,7 @@ public class WebConsumerService {
 
     public List<WebConsumerDTO> getAllConsumerDTO(){
         List<SM_Consumer> allConsumer  = stateMachine.getConsumerList();
+        allConsumer.sort(new SortPriority());
         List<WebConsumerDTO> allConsumerDTO = new ArrayList<>();
         for(SM_Consumer consumer : allConsumer){
             allConsumerDTO.add(WebConsumerToDTO.fromDomain(consumer));

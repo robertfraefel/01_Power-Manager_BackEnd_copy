@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 //LOMBOK
@@ -23,7 +24,6 @@ public class Config {
     @Column(name = "name")
     private String name;
 
-    //@ManyToMany(fetch = FetchType.EAGER)
     @ManyToMany(fetch = FetchType.EAGER,
             cascade =
                     {
@@ -38,7 +38,6 @@ public class Config {
     )
     private Set<ConsumerConfig> consumerList = new HashSet<>();
 
-   //@ManyToMany(fetch = FetchType.EAGER)
     @ManyToMany(fetch = FetchType.EAGER,
             cascade =
                     {
@@ -53,6 +52,20 @@ public class Config {
     )
     private Set<ProducerConfig> producerList = new HashSet<>();
 
+    @ManyToMany(fetch = FetchType.EAGER,
+            cascade =
+                    {
+                            CascadeType.DETACH,
+                            CascadeType.MERGE,
+                            CascadeType.REFRESH,
+                            CascadeType.PERSIST
+                    })
+    @JoinTable(name = "config_houseConsumption",
+            joinColumns = @JoinColumn(name = "configurationID"),
+            inverseJoinColumns = @JoinColumn(name = "houseConsumptionID")
+    )
+    private Set<HouseConsumptionConfig> houseConsumptionList = new HashSet<>();
+
     public Config(Long id, String name) {
         this.id = id;
         this.name = name;
@@ -61,10 +74,42 @@ public class Config {
 
     public void addProducer(ProducerConfig producer){producerList.add(producer);}
 
+    public void addHouseConsumption(HouseConsumptionConfig houseConsumption){houseConsumptionList.add(houseConsumption);}
+
     public void deleteConsumerFromConfig(ConsumerConfig consumer){
         consumerList.removeIf(c -> c.getId().equals(consumer.getId()));}
 
     public void deleteProducerFromConfig(ProducerConfig producer){
-        consumerList.removeIf(p -> p.getId().equals(producer.getId()));}
+        producerList.removeIf(p -> p.getId().equals(producer.getId()));}
+
+    public void deleteHouseConsumptionFromConfig(HouseConsumptionConfig houseConsumption){
+        houseConsumptionList.removeIf(h -> h.getId().equals(houseConsumption.getId()));}
+
+    public Boolean findConsumerFromConfig(ConsumerConfig consumer){
+        for(ConsumerConfig c : consumerList)
+        {
+            if (Objects.equals(c.getId(), consumer.getId()))
+                return true;
+        }
+        return false;
+    }
+
+    public Boolean findProducerFromConfig(ProducerConfig producer){
+        for(ProducerConfig p : producerList)
+        {
+            if (Objects.equals(p.getId(), producer.getId()))
+                return true;
+        }
+        return false;
+    }
+
+    public Boolean findHouseConsumptionFromConfig(HouseConsumptionConfig houseConsumption){
+        for(HouseConsumptionConfig h : houseConsumptionList)
+        {
+            if (Objects.equals(h.getId(), houseConsumption.getId()))
+                return true;
+        }
+        return false;
+    }
 
 }

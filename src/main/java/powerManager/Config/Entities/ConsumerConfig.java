@@ -34,7 +34,14 @@ public class ConsumerConfig {
     private String URL_powerOffCmd;
     private String URL_actualConsumption;
 
-    public ConsumerConfig(Long id, String name, Integer priority, Integer expectedConsumption, Integer minRunTime, String URL_powerOnCmd, String URL_powerOffCmd, String URL_actualConsumption) {
+    public ConsumerConfig(Long id,
+                          String name,
+                          Integer priority,
+                          Integer expectedConsumption,
+                          Integer minRunTime,
+                          String URL_powerOnCmd,
+                          String URL_powerOffCmd,
+                          String URL_actualConsumption) {
         this.id = id;
         this.name = name;
         this.priority = priority;
@@ -43,11 +50,5 @@ public class ConsumerConfig {
         this.URL_powerOnCmd = URL_powerOnCmd;
         this.URL_powerOffCmd = URL_powerOffCmd;
         this.URL_actualConsumption = URL_actualConsumption;
-    }
-    @PreRemove
-    private void removeConfigAssociations() {
-        for (Config config : this.configurations) {
-            config.getConsumerList().remove(this);
-        }
     }
 }
