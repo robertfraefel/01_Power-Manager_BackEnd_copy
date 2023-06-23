@@ -163,7 +163,7 @@ public class LoadBalancer {
         consumerList.sort(new SortPriorityInverse());
         for(SM_Consumer consumer : consumerList) {
             if((remainingPower < 0) && consumer.getStatus().equals(powerOnStatus)){
-                if(consumer.getSwitchOnTime() < (Instant.now().toEpochMilli() + (consumer.getMinRunTime() * 60000))) {
+                if((consumer.getSwitchOnTime() + (consumer.getMinRunTime() * 60000)) < (Instant.now().toEpochMilli())) {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOffCmd());
                 }
             }
