@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import powerManager.Controller.StateMachine.Model.SM_HouseConsumption;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
 
@@ -42,28 +43,26 @@ public class IoBrokerHouseConsumptionService {
             .defaultHeader("apikey", "somekey").build();
 
     Mono<String> responseMono;
-    Integer responseFromClient;
 
     /**
      * This method connect a Rest API from the IO Broker and get the actual power
-     * @param uri URI as string of the endpoint
+     * @param smHouseConsumption House consumption
      * @return (Integer) actual Power
      */
-    public Integer getHouseConsumption(String uri){
+    public void getHouseConsumption(SM_HouseConsumption smHouseConsumption){
         responseMono = webClient
                 .get()
-                .uri(uri)
+                .uri(smHouseConsumption.getURL_totalConsumption())
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
                 .bodyToMono(String.class);
 
         responseMono.subscribe(response -> {
-            responseFromClient = parseJsonAndFilter(response);
+            smHouseConsumption.setTotalConsumption(parseJsonAndFilter(response));
         }, error -> {
-            System.out.println("uri " + uri + " not reachable");
-            responseFromClient = -1;
+            System.out.println("uri " + smHouseConsumption.getURL_totalConsumption() + " not reachable");
+            smHouseConsumption.setTotalConsumption(0);
         });
-        return responseFromClient;
     }
 
     /**
