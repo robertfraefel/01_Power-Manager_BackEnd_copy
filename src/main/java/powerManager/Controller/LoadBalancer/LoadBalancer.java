@@ -90,12 +90,9 @@ public class LoadBalancer {
      */
     public void getActualConsumption(List<SM_Consumer> consumerList){
         for (SM_Consumer smConsumer : consumerList) {
-            smConsumer
-                    .setActualConsumption(
-                            ioBrokerConsumerService
-                                    .getActualConsumption(
-                                            smConsumer
-                                                    .getURL_actualConsumption()));
+            ioBrokerConsumerService.getActualConsumption(smConsumer);
+            System.out.println("Consumer "+  smConsumer.getName() + " URL: " + smConsumer.getURL_actualConsumption());
+            System.out.println("Consumer "+  smConsumer.getName() + " consumption: " + smConsumer.getActualConsumption());
 
         }
     }
@@ -105,13 +102,7 @@ public class LoadBalancer {
      */
     public void getTotalHouseConsumption(List<SM_HouseConsumption> houseConsumptionList){
         for (SM_HouseConsumption smHouseConsumption : houseConsumptionList) {
-            smHouseConsumption
-                    .setTotalConsumption(
-                            ioBrokerHouseConsumptionService
-                                    .getHouseConsumption(
-                                            smHouseConsumption
-                                                    .getURL_totalConsumption()));
-
+          ioBrokerHouseConsumptionService.getHouseConsumption(smHouseConsumption);
         }
     }
     /**
@@ -134,13 +125,7 @@ public class LoadBalancer {
      */
     public void getActualPower(List<SM_Producer> producerList){
         for (SM_Producer smProducer : producerList) {
-            smProducer
-                    .setActualPower(
-                            ioBrokerProducerService
-                                    .getActualPower(
-                                            smProducer
-                                                    .getURL_actualPower()));
-
+          ioBrokerProducerService.getActualPower(smProducer);
         }
     }
 
@@ -153,7 +138,7 @@ public class LoadBalancer {
      *       <li>for each consumer which is turned off, and the available power is bigger than the expected consumption of the consumer device
      *          --> turn on device</li>
      *       <li>Sort all consumer by its priority inverse</li>
-     *       <li>for each consumer which is turned on, and the available power is lower than 0 --> turn on device</li>
+     *       <li>for each consumer which is turned on, and the available power is lower than 0 --> turn off device</li>
      *
      * @param producerList List of all producers
      * @param consumerList List of all consumers
@@ -166,6 +151,9 @@ public class LoadBalancer {
         System.out.println("Total power available: " + totalPower +"\n" + "Total expected consumption: " +expectedConsumption );
         consumerList.sort(new SortPriority());
         for(SM_Consumer consumer : consumerList) {
+            if(consumer.getStatus().equals(powerOnStatus) && consumer.getSwitchOnTime() == 0L){
+                consumer.setSwitchOnTime(Instant.now().toEpochMilli());
+            }
             if((remainingPower > consumer.getExpectedConsumption()) && consumer.getStatus().equals(powerOffStatus)){
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOnCmd());
                 remainingPower -= consumer.getExpectedConsumption();
@@ -175,7 +163,7 @@ public class LoadBalancer {
         consumerList.sort(new SortPriorityInverse());
         for(SM_Consumer consumer : consumerList) {
             if((remainingPower < 0) && consumer.getStatus().equals(powerOnStatus)){
-                if(consumer.getSwitchOnTime() < (Instant.now().toEpochMilli() + consumer.getMinRunTime())) {
+                if(consumer.getSwitchOnTime() < (Instant.now().toEpochMilli() + (consumer.getMinRunTime() * 60000))) {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOffCmd());
                 }
             }

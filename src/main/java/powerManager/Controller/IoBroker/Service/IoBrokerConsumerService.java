@@ -9,6 +9,7 @@ import org.springframework.http.*;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.*;
+import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
 
@@ -39,33 +40,32 @@ public class IoBrokerConsumerService {
            .clientConnector(new ReactorClientHttpConnector(HttpClient.newConnection()
                    .compress(true).wiretap(true)))
            .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-           .defaultHeader("apikey", "somekey").build();
+           .defaultHeader("apikey", "somekey")
+           .build();
 
     Mono<String> getResponseMono;
     Mono<String> postResponseMono;
-    Integer getResponseFromClient;
     Integer postResponseFromClient;
 
     /**
      * This method connect a Rest API from the IO Broker and get the actual consumption
-     * @param uri URI as string of the endpoint
+     * @param smConsumer Consumer
      * @return (Integer) actual Power
      */
-    public Integer getActualConsumption(String uri) {
+    public void getActualConsumption(SM_Consumer smConsumer) {
         getResponseMono = webClient
-                .get()
-                .uri(uri)
-                .accept(MediaType.APPLICATION_JSON)
-                .retrieve()
-                .bodyToMono(String.class);
+                            .get()
+                            .uri(smConsumer.getURL_actualConsumption())
+                            .accept(MediaType.APPLICATION_JSON)
+                            .retrieve()
+                            .bodyToMono(String.class);
 
         getResponseMono.subscribe(response -> {
-            getResponseFromClient = parseJsonAndFilter(response);
+            smConsumer.setActualConsumption(parseJsonAndFilter(response));
           }, error -> {
-              System.out.println("uri " + uri + " not reachable");
-            getResponseFromClient = -1;
+              System.out.println("uri " + smConsumer.getURL_actualConsumption() + " not reachable");
+            smConsumer.setActualConsumption(0);
           });
-        return getResponseFromClient;
     }
     /**
      * This method filters the answer and looks for the keyword val
@@ -92,10 +92,13 @@ public class IoBrokerConsumerService {
      * @return (Integer) response as HTTPStatus
      */
     public Integer setPowerCommand(String uri) {
-        postResponseMono = webClient.post()
-                                    .uri(uri)
-                                    .retrieve()
-                                    .bodyToMono(String.class);
+        postResponseMono = webClient
+                            .get()
+                            .uri(uri)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .retrieve()
+                            .bodyToMono(String.class);
+
 
         postResponseMono.subscribe(response -> {
             postResponseFromClient = HttpStatus.OK.value();

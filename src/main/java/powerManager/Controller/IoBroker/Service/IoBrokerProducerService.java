@@ -10,6 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import powerManager.Controller.StateMachine.Model.SM_Producer;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
 
@@ -44,28 +45,26 @@ public class IoBrokerProducerService {
             .defaultHeader("apikey", "somekey").build();
 
     Mono<String> responseMono;
-    Integer responseFromClient;
 
     /**
      * This method connect a Rest API from the IO Broker and get the actual power
-     * @param uri URI as string of the endpoint
+     * @param smProducer Producer
      * @return (Integer) actual Power
      */
-    public Integer getActualPower(String uri){
+    public void getActualPower(SM_Producer smProducer){
         responseMono = webClient
                     .get()
-                    .uri(uri)
+                    .uri(smProducer.getURL_actualPower())
                     .accept(MediaType.APPLICATION_JSON)
                     .retrieve()
                     .bodyToMono(String.class);
 
         responseMono.subscribe(response -> {
-            responseFromClient = parseJsonAndFilter(response);
+            smProducer.setActualPower(parseJsonAndFilter(response));
         }, error -> {
-            System.out.println("uri " + uri + " not reachable");
-            responseFromClient = -1;
+            System.out.println("uri " + smProducer.getActualPower() + " not reachable");
+            smProducer.setActualPower(0);
         });
-        return responseFromClient;
     }
 
     /**

@@ -88,6 +88,7 @@ public class StateMachine {
     }
     private void StateInit() {
         if (commandRun) {
+            consumerList.clear();
             List<ConsumerConfig> allConsumer = consumerRepository.findConsumersByConfigurationsId(configId);
             for (ConsumerConfig consumer : allConsumer) {
                 consumerList.add(
@@ -102,10 +103,11 @@ public class StateMachine {
                                 consumer.getURL_actualConsumption(),
                                 0,
                                 powerOffStatus,
-                                System.currentTimeMillis()
+                                0L
                         )
                 );
             }
+            producerList.clear();
             List<ProducerConfig> allProducer = producerRepository.findProducersByConfigurationsId(configId);
             for (ProducerConfig producer : allProducer) {
                 producerList.add(
