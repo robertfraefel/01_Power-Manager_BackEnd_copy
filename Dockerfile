@@ -25,8 +25,8 @@ WORKDIR /app
 # Copy the JAR file from the build stage to the final image
 COPY --from=build /app/target/*.jar ./app.jar
 
-# Expose port 8080
-EXPOSE 8080
+# Expose port 8081
+EXPOSE 8081
 
 # Set the command to run the application
 CMD ["java", "-jar", "app.jar"]
