@@ -128,7 +128,7 @@ public class LoadBalancer {
 
     /**
      * Calculating the remaining on time
-     * @param smConsumer List of all consumers
+     * @param consumerList List of all consumers
      */
     public void setRemainingOnTime (List<SM_Consumer> consumerList) {
         long remainaingTime = 0L;
