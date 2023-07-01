@@ -16,4 +16,5 @@ public class WebConsumerDTO {
     private String name;
     private Integer actualConsumption;
     private String status;
+    private Long remainingOnTime;
 }

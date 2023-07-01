@@ -23,7 +23,8 @@ public class SM_Consumer implements Comparable<SM_Consumer> {
     private String URL_actualConsumption;
     private Integer actualConsumption;
     private String status;
-    private Long SwitchOnTime;
+    private Long switchOnTime;
+    private Long remainingOnTime;
 
     @Override
     public int compareTo(SM_Consumer consumer) {

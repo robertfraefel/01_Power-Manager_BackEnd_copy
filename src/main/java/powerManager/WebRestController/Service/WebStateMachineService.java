@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import powerManager.Config.Repositories.ConfigRepository;
+import powerManager.Controller.Entities.LastConfig;
+import powerManager.Controller.Repositories.LastConfigRepository;
 import powerManager.Controller.StateMachine.StateMachine;
 
 //LOMBOK
@@ -21,11 +23,13 @@ import powerManager.Controller.StateMachine.StateMachine;
 public class WebStateMachineService {
     private final StateMachine stateMachine;
     private final ConfigRepository configRepository;
+    private final LastConfigRepository lastConfigRepository;
 
     @Autowired
-    public WebStateMachineService(StateMachine stateMachine, ConfigRepository configRepository) {
+    public WebStateMachineService(StateMachine stateMachine, ConfigRepository configRepository, LastConfigRepository lastConfigRepository) {
         this.stateMachine = stateMachine;
         this.configRepository = configRepository;
+        this.lastConfigRepository = lastConfigRepository;
     }
 
     public ResponseEntity<String> setCommand(boolean command){
@@ -48,6 +52,9 @@ public class WebStateMachineService {
             boolean configExists = configRepository.findById(id).isPresent();
             if (configExists) {
                 stateMachine.setConfigId(id);
+                LastConfig lastConfig = new LastConfig(id, configRepository.findById(id).get().getName());
+                lastConfigRepository.deleteAll();
+                lastConfigRepository.save(lastConfig);
                 return ResponseEntity.status(HttpStatus.OK).body("ID " + id + " activated");
             } else {
                 stateMachine.setConfigId(0L);

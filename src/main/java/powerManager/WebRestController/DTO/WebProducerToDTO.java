@@ -7,8 +7,7 @@ public class WebProducerToDTO {
         return new WebProducerDTO(
                 producer.getId(),
                 producer.getName(),
-                producer.getActualPower(),
-                producer.getStatus()
+                producer.getActualPower()
         );
     }
 }

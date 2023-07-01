@@ -12,10 +12,12 @@ import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Config.Repositories.ConsumerRepository;
 import powerManager.Config.Repositories.HouseConsumptionRepository;
 import powerManager.Config.Repositories.ProducerRepository;
+import powerManager.Controller.Entities.LastConfig;
 import powerManager.Controller.IoBroker.Service.IoBrokerConsumerService;
 import powerManager.Controller.IoBroker.Service.IoBrokerHouseConsumptionService;
 import powerManager.Controller.IoBroker.Service.IoBrokerProducerService;
 import powerManager.Controller.LoadBalancer.LoadBalancer;
+import powerManager.Controller.Repositories.LastConfigRepository;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import powerManager.Controller.StateMachine.Model.SM_HouseConsumption;
 import powerManager.Controller.StateMachine.Model.SM_Producer;
@@ -41,6 +43,7 @@ public class StateMachine {
     private final ConfigRepository configRepository;
     private final ConsumerRepository consumerRepository;
     private final ProducerRepository producerRepository;
+    private final LastConfigRepository lastConfigRepository;
     private final HouseConsumptionRepository houseConsumptionRepository;
     private final IoBrokerConsumerService ioBrokerConsumerService;
     private final IoBrokerProducerService ioBrokerProducerService;
@@ -55,6 +58,7 @@ public class StateMachine {
     public StateMachine(ConfigRepository configRepository,
                         ConsumerRepository consumerRepository,
                         ProducerRepository producerRepository,
+                        LastConfigRepository lastConfigRepository,
                         HouseConsumptionRepository houseConsumptionRepository,
                         IoBrokerConsumerService ioBrokerConsumerService,
                         IoBrokerProducerService ioBrokerProducerService,
@@ -64,6 +68,7 @@ public class StateMachine {
         this.configRepository = configRepository;
         this.consumerRepository = consumerRepository;
         this.producerRepository = producerRepository;
+        this.lastConfigRepository = lastConfigRepository;
         this.houseConsumptionRepository = houseConsumptionRepository;
         this.ioBrokerConsumerService = ioBrokerConsumerService;
         this.ioBrokerProducerService = ioBrokerProducerService;
@@ -80,10 +85,22 @@ public class StateMachine {
             case STOPPED -> StateStopped();
         }
     }
+
+    /**
+     * State Wait. Wait for a manual command to start the load balancer
+     * If a config was loaded before, load last config and start load balancer
+     */
     private void StateWait(){
         if(commandRun) {
               actual_State = State.INIT;
             }
+
+        List<LastConfig> lastConfig = lastConfigRepository.findAll();
+        if(!lastConfig.isEmpty()){
+            configId = lastConfig.get(0).getId();
+            commandRun = true;
+            actual_State = State.INIT;
+        }
 
     }
     private void StateInit() {
@@ -103,6 +120,7 @@ public class StateMachine {
                                 consumer.getURL_actualConsumption(),
                                 0,
                                 powerOffStatus,
+                                0L,
                                 0L
                         )
                 );

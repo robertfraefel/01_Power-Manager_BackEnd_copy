@@ -15,6 +15,5 @@ public class WebProducerDTO {
     private Long id;
     private String name;
     private Integer actualPower;
-    private String status;
 }
 
