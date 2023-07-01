@@ -43,7 +43,7 @@ public class LoadBalancer {
     Integer expectedConsumption;
     Integer remainingPower;
 
-    Logger logger = LoggerFactory.getLogger(LoadBalancer.class);
+    private final Logger logger = LoggerFactory.getLogger(LoadBalancer.class);
 
     @Autowired
     public LoadBalancer(IoBrokerConsumerService ioBrokerConsumerService,
@@ -189,6 +189,7 @@ public class LoadBalancer {
             if(((remainingPower > consumer.getExpectedConsumption()) && consumer.getStatus().equals(powerOffStatus) && consumer.getMode() == auto)
                || consumer.getMode() == permanentOn)  {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOnCmd());
+                consumer.setLastCommand(powerOnStatus);
                 remainingPower -= consumer.getExpectedConsumption();
                 consumer.setSwitchOnTime(Instant.now().toEpochMilli());
                 logger.info("Set powerOn command to: " + consumer.getName());
@@ -197,10 +198,11 @@ public class LoadBalancer {
 
         consumerList.sort(new SortPriorityInverse());
         for(SM_Consumer consumer : consumerList) {
-            if(((remainingPower < 0) && consumer.getStatus().equals(powerOnStatus) && consumer.getMode() == auto)
+            if(((remainingPower < 0) && (consumer.getStatus().equals(powerOnStatus) || consumer.getLastCommand().equals(powerOnStatus)) && consumer.getMode() == auto)
                     || consumer.getMode() == permanentOff) {
                 if((consumer.getSwitchOnTime() + (consumer.getMinRunTime() * 60000)) < (Instant.now().toEpochMilli())) {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOffCmd());
+                consumer.setLastCommand(powerOffStatus);
                 logger.info("Set powerOff command to: " + consumer.getName());
                 }
             }
