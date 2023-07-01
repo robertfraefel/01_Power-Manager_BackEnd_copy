@@ -13,6 +13,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .allowedOrigins(
                         "http://localhost:4200",
                         "http://192.168.1.44:8080",
+                        "http://192.168.1.44:8081",
                         "https://powermanager.lakevision.ch:8080",
                         "https://powermanager.lakevision.ch:8081",
                         "https://powermanager.lakevision.ch") // Adjust allowed origins if necessary
