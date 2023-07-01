@@ -130,20 +130,19 @@ public class LoadBalancer {
      * Calculating the remaining on time
      * @param smConsumer List of all consumers
      */
-    public void setRemainingOnTime (SM_Consumer smConsumer) {
+    public void setRemainingOnTime (List<SM_Consumer> consumerList) {
         long remainaingTime = 0L;
+        for (SM_Consumer smConsumer : consumerList) {
             if (smConsumer.getStatus().equals(powerOnStatus)) {
                 remainaingTime = smConsumer.getSwitchOnTime() + (smConsumer.getMinRunTime() * 60000) - Instant.now().toEpochMilli();
-                if(remainaingTime > 0L){
+                if (remainaingTime > 0L) {
                     smConsumer.setRemainingOnTime(remainaingTime);
-                }
-                else{
+                } else {
                     smConsumer.setRemainingOnTime(0L);
                 }
-            }
-            else smConsumer.setRemainingOnTime(0L);
+            } else smConsumer.setRemainingOnTime(-1L);
+        }
     }
-
     /**
      * Get the actual power of every producer in the producerList
      * @param producerList List of all producers
@@ -171,6 +170,7 @@ public class LoadBalancer {
     public void powerBalancing(List<SM_Producer> producerList, List<SM_Consumer> consumerList, List<SM_HouseConsumption> houseConsumptionList){
         Integer totalPower = calculateTotalAvailablePower(producerList, houseConsumptionList );
         Integer expectedConsumption = calculateTotalExpectedConsumption(consumerList);
+        setRemainingOnTime(consumerList);
         remainingPower = totalPower;
 
         System.out.println("Total power available: " + totalPower +"\n" + "Total expected consumption: " +expectedConsumption );
@@ -184,7 +184,6 @@ public class LoadBalancer {
                 remainingPower -= consumer.getExpectedConsumption();
                 consumer.setSwitchOnTime(Instant.now().toEpochMilli());
             }
-            setRemainingOnTime(consumer);
         }
 
         consumerList.sort(new SortPriorityInverse());
