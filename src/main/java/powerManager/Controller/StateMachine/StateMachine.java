@@ -158,6 +158,7 @@ public class StateMachine {
         if (commandRun) {
             loadBalancer.getActualConsumption(consumerList);
             loadBalancer.setActualStatus(consumerList);
+            loadBalancer.setRemainingOnTime(consumerList);
             loadBalancer.getActualPower(producerList);
             loadBalancer.getTotalHouseConsumption(houseConsumptionList);
             loadBalancer.powerBalancing(producerList,consumerList, houseConsumptionList);
