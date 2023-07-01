@@ -134,7 +134,12 @@ public class LoadBalancer {
         long remainaingTime = 0L;
             if (smConsumer.getStatus().equals(powerOnStatus)) {
                 remainaingTime = smConsumer.getSwitchOnTime() + (smConsumer.getMinRunTime() * 60000) - Instant.now().toEpochMilli();
-                smConsumer.setRemainingOnTime(Math.max(remainaingTime, 0L));
+                if(remainaingTime > 0L){
+                    smConsumer.setRemainingOnTime(remainaingTime);
+                }
+                else{
+                    smConsumer.setRemainingOnTime(0L);
+                }
             }
             else smConsumer.setRemainingOnTime(0L);
     }
