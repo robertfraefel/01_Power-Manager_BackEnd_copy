@@ -9,7 +9,8 @@ public class WebConsumerToDTO {
                 consumer.getName(),
                 consumer.getActualConsumption(),
                 consumer.getStatus(),
-                consumer.getRemainingOnTime()
+                consumer.getRemainingOnTime(),
+                consumer.getMode()
         );
     }
 }

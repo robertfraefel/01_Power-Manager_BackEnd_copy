@@ -81,6 +81,14 @@ public class DeviceRestController {
         return stateMachineService.getActualState();
     }
 
+    @Operation( summary = "Change mode of consumer" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Mode sent")})
+    @GetMapping("/consumer/{id}/{mode}")
+    public ResponseEntity<String> changeMode(@PathVariable Long id, @PathVariable Integer mode){
+       return consumerService.setConsumerMode(id, mode);
+    }
+
 
 
 }

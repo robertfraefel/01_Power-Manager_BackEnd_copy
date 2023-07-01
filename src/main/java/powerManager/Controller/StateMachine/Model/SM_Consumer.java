@@ -23,6 +23,7 @@ public class SM_Consumer implements Comparable<SM_Consumer> {
     private String status;
     private Long switchOnTime;
     private Long remainingOnTime;
+    private Integer mode; // 0 -> auto , 1 -> permanent On , 2 --> permanent off, 3 --> ignore consumer
 
     @Override
     public int compareTo(SM_Consumer consumer) {
