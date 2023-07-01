@@ -10,7 +10,12 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         // TODO: Add additional allowed Origin (our project's URL and Port)
         registry.addMapping("/api/**") // Adjust the path here if necessary
-                .allowedOrigins("http://localhost:4200", "http://192.168.1.44:8080", "https://powermanager.lakevision.ch:8080", "https://powermanager.lakevision.ch:8081") // Adjust allowed origins if necessary
+                .allowedOrigins(
+                        "http://localhost:4200",
+                        "http://192.168.1.44:8080",
+                        "https://powermanager.lakevision.ch:8080",
+                        "https://powermanager.lakevision.ch:8081",
+                        "https://powermanager.lakevision.ch") // Adjust allowed origins if necessary
                 .allowedMethods("GET", "POST", "PUT", "DELETE"); // Adjust allowed HTTP methods if necessary
     }
 }
