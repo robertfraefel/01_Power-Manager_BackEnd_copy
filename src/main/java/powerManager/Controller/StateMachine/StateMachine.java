@@ -26,8 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static powerManager.Constants.Constants.auto;
-import static powerManager.Constants.Constants.powerOffStatus;
+import static powerManager.Constants.Constants.*;
 
 @Getter
 @Setter
@@ -124,7 +123,9 @@ public class StateMachine {
                                 powerOffStatus,
                                 0L,
                                 0L,
-                                auto
+                                auto,
+                                powerOnStatus
+
                         )
                 );
             }
