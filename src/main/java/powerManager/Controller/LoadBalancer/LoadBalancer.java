@@ -35,6 +35,7 @@ public class LoadBalancer {
     private final IoBrokerConsumerService ioBrokerConsumerService;
     private final IoBrokerProducerService ioBrokerProducerService;
     private final IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService;
+    private final PowerAverage powerAverage;
 
     Integer power;
     Integer expectedConsumption;
@@ -44,10 +45,12 @@ public class LoadBalancer {
     @Autowired
     public LoadBalancer(IoBrokerConsumerService ioBrokerConsumerService,
                         IoBrokerProducerService ioBrokerProducerService,
-                        IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService){
+                        IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService,
+                        PowerAverage powerAverage){
         this.ioBrokerConsumerService = ioBrokerConsumerService;
         this.ioBrokerProducerService = ioBrokerProducerService;
         this.ioBrokerHouseConsumptionService = ioBrokerHouseConsumptionService;
+        this.powerAverage = powerAverage;
     }
 
     /**
@@ -62,6 +65,10 @@ public class LoadBalancer {
             if(producer.getActualPower() != null) {
                 power += producer.getActualPower();
             }
+        }
+        if(power > 0) {
+            powerAverage.addValue(power);
+            power = powerAverage.getAverage();
         }
         for(SM_HouseConsumption houseConsumption : houseConsumptionList){
             if(houseConsumption.getTotalConsumption() != null) {
@@ -111,12 +118,25 @@ public class LoadBalancer {
      */
     public void setActualStatus(List<SM_Consumer> consumerList){
         for (SM_Consumer smConsumer : consumerList) {
-            if(smConsumer.getActualConsumption() != null && smConsumer.getActualConsumption()> switchingThreshold ) {
+            if(smConsumer.getActualConsumption() != null && smConsumer.getActualConsumption() > ( 0.2 * smConsumer.getExpectedConsumption())) {
                 smConsumer.setStatus(powerOnStatus);
             } else {
                 smConsumer.setStatus(powerOffStatus);
             }
         }
+    }
+
+    /**
+     * Calculating the remaining on time
+     * @param smConsumer List of all consumers
+     */
+    public void setRemainingOnTime (SM_Consumer smConsumer) {
+        long remainaingTime = 0L;
+            if (smConsumer.getStatus().equals(powerOnStatus)) {
+                remainaingTime = smConsumer.getSwitchOnTime() + (smConsumer.getMinRunTime() * 60000) - Instant.now().toEpochMilli();
+                smConsumer.setRemainingOnTime(Math.max(remainaingTime, 0L));
+            }
+            else smConsumer.setRemainingOnTime(0L);
     }
 
     /**
@@ -159,7 +179,9 @@ public class LoadBalancer {
                 remainingPower -= consumer.getExpectedConsumption();
                 consumer.setSwitchOnTime(Instant.now().toEpochMilli());
             }
+            setRemainingOnTime(consumer);
         }
+
         consumerList.sort(new SortPriorityInverse());
         for(SM_Consumer consumer : consumerList) {
             if((remainingPower < 0) && consumer.getStatus().equals(powerOnStatus)){

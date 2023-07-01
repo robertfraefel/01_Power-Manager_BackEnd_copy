@@ -133,20 +133,20 @@ public class ConfigService {
             throw new HouseConsumptionNotFoundException("Allocation of houseConsumption not successful: houseConsumption with id = " + houseConsumptionId + " already assigned to config with id " + configId);
     }
     public ResponseEntity<?> findAllConsumerById(Long configId){
-        Config config = configRepository.findById(configId)
+        configRepository.findById(configId)
                 .orElseThrow(()-> new ConfigNotFoundException("The query was not successful: config with id = " + configId + " not found"));
         List<ConsumerConfig> consumerList = consumerRepository.findConsumersByConfigurationsId(configId);
         return ResponseEntity.ok(consumerList);
     }
 
     public ResponseEntity<?> findAllProducersById(Long configId){
-        Config config = configRepository.findById(configId)
+        configRepository.findById(configId)
                 .orElseThrow(()-> new ConfigNotFoundException("The query was not successful: config with id = " + configId + " not found"));
         List<ProducerConfig> producerList = producerRepository.findProducersByConfigurationsId(configId);
         return ResponseEntity.ok(producerList);
     }
     public ResponseEntity<?> findAllHouseConsumptionsById(Long configId){
-        Config config = configRepository.findById(configId)
+        configRepository.findById(configId)
                 .orElseThrow(()-> new ConfigNotFoundException("The query was not successful: config with id = " + configId + " not found"));
         List<HouseConsumptionConfig> houseConsumptionList = houseConsumptionRepository.findHouseConsumptionByConfigurationsId(configId);
         return ResponseEntity.ok(houseConsumptionList);
