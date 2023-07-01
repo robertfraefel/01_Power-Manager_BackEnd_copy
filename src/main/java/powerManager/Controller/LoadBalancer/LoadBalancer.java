@@ -170,7 +170,6 @@ public class LoadBalancer {
     public void powerBalancing(List<SM_Producer> producerList, List<SM_Consumer> consumerList, List<SM_HouseConsumption> houseConsumptionList){
         Integer totalPower = calculateTotalAvailablePower(producerList, houseConsumptionList );
         Integer expectedConsumption = calculateTotalExpectedConsumption(consumerList);
-        setRemainingOnTime(consumerList);
         remainingPower = totalPower;
 
         System.out.println("Total power available: " + totalPower +"\n" + "Total expected consumption: " +expectedConsumption );
