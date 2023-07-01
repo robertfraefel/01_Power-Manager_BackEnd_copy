@@ -12,6 +12,6 @@ public class SpringDocConfig {
 
     @Bean
     public OpenAPI baseOpenApi(){
-        return new OpenAPI().info(new Info().title("Spring Doc").version("0.0.2").description("Spring doc"));
+        return new OpenAPI().info(new Info().title("Spring Doc").version("0.0.3").description("Spring doc"));
     }
 }

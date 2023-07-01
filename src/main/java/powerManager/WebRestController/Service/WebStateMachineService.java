@@ -43,6 +43,7 @@ public class WebStateMachineService {
         }
         else{
             stateMachine.setCommandRun(false) ;
+            lastConfigRepository.deleteAll();
             return ResponseEntity.status(HttpStatus.OK).body("OK");
         }
     }

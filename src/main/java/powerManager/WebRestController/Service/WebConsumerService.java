@@ -6,8 +6,11 @@ import lombok.Setter;
 import lombok.ToString;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import powerManager.Config.Repositories.ConsumerRepository;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import powerManager.Controller.StateMachine.Model.SortPriority;
 import powerManager.Controller.StateMachine.StateMachine;
@@ -17,8 +20,9 @@ import powerManager.WebRestController.DTO.WebConsumerToDTO;
 import java.util.ArrayList;
 import java.util.List;
 
+import static powerManager.Constants.Constants.*;
+
 //LOMBOK
-@NoArgsConstructor
 @Setter
 @Getter
 @ToString
@@ -26,10 +30,12 @@ import java.util.List;
 @Service
 public class WebConsumerService {
     private StateMachine stateMachine;
+    private final ConsumerRepository consumerRepository;
 
     @Autowired
-    public WebConsumerService(StateMachine stateMachine) {
+    public WebConsumerService(StateMachine stateMachine, ConsumerRepository consumerRepository) {
         this.stateMachine = stateMachine;
+        this.consumerRepository = consumerRepository;
     }
 
     public List<WebConsumerDTO> getAllConsumerDTO(){
@@ -42,4 +48,12 @@ public class WebConsumerService {
         return allConsumerDTO;
     }
 
+    public ResponseEntity<String> setConsumerMode(Long consumerID, Integer mode) {
+        if((consumerRepository.findById(consumerID).isPresent() && (mode == auto || mode == permanentOn || mode == permanentOff || mode == ignoreDevice))) {
+            stateMachine.ModeChange(consumerID, mode);
+            return ResponseEntity.status(HttpStatus.OK).body("Mode changed");
+        }
+        else
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID " + consumerID + " not found");
+    }
 }

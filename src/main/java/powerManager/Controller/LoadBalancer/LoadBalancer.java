@@ -1,5 +1,7 @@
 package powerManager.Controller.LoadBalancer;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import powerManager.Controller.IoBroker.Service.IoBrokerConsumerService;
@@ -41,6 +43,7 @@ public class LoadBalancer {
     Integer expectedConsumption;
     Integer remainingPower;
 
+    Logger logger = LoggerFactory.getLogger(LoadBalancer.class);
 
     @Autowired
     public LoadBalancer(IoBrokerConsumerService ioBrokerConsumerService,
@@ -67,8 +70,11 @@ public class LoadBalancer {
             }
         }
         if(power > 0) {
+            logger.info("Power from producer: " + power);
             powerAverage.addValue(power);
             power = powerAverage.getAverage();
+            logger.info("Average power: " + power);
+
         }
         for(SM_HouseConsumption houseConsumption : houseConsumptionList){
             if(houseConsumption.getTotalConsumption() != null) {
@@ -98,8 +104,8 @@ public class LoadBalancer {
     public void getActualConsumption(List<SM_Consumer> consumerList){
         for (SM_Consumer smConsumer : consumerList) {
             ioBrokerConsumerService.getActualConsumption(smConsumer);
-            System.out.println("Consumer "+  smConsumer.getName() + " URL: " + smConsumer.getURL_actualConsumption());
-            System.out.println("Consumer "+  smConsumer.getName() + " consumption: " + smConsumer.getActualConsumption());
+            //System.out.println("Consumer "+  smConsumer.getName() + " URL: " + smConsumer.getURL_actualConsumption());
+            //System.out.println("Consumer "+  smConsumer.getName() + " consumption: " + smConsumer.getActualConsumption());
 
         }
     }
@@ -135,6 +141,8 @@ public class LoadBalancer {
         for (SM_Consumer smConsumer : consumerList) {
             if (smConsumer.getStatus().equals(powerOnStatus)) {
                 remainaingTime = smConsumer.getSwitchOnTime() + (smConsumer.getMinRunTime() * 60000) - Instant.now().toEpochMilli();
+                remainaingTime = remainaingTime / 60000;
+                System.out.println(remainaingTime);
                 if (remainaingTime > 0L) {
                     smConsumer.setRemainingOnTime(remainaingTime);
                 } else {
@@ -172,24 +180,28 @@ public class LoadBalancer {
         Integer expectedConsumption = calculateTotalExpectedConsumption(consumerList);
         remainingPower = totalPower;
 
-        System.out.println("Total power available: " + totalPower +"\n" + "Total expected consumption: " +expectedConsumption );
+        logger.info("Total power available: " + totalPower + " - " + "Total expected consumption: " +expectedConsumption);
         consumerList.sort(new SortPriority());
         for(SM_Consumer consumer : consumerList) {
             if(consumer.getStatus().equals(powerOnStatus) && consumer.getSwitchOnTime() == 0L){
                 consumer.setSwitchOnTime(Instant.now().toEpochMilli());
             }
-            if((remainingPower > consumer.getExpectedConsumption()) && consumer.getStatus().equals(powerOffStatus)){
+            if(((remainingPower > consumer.getExpectedConsumption()) && consumer.getStatus().equals(powerOffStatus) && consumer.getMode() == auto)
+               || consumer.getMode() == permanentOn)  {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOnCmd());
                 remainingPower -= consumer.getExpectedConsumption();
                 consumer.setSwitchOnTime(Instant.now().toEpochMilli());
+                logger.info("Set powerOn command to: " + consumer.getName());
             }
         }
 
         consumerList.sort(new SortPriorityInverse());
         for(SM_Consumer consumer : consumerList) {
-            if((remainingPower < 0) && consumer.getStatus().equals(powerOnStatus)){
+            if(((remainingPower < 0) && consumer.getStatus().equals(powerOnStatus) && consumer.getMode() == auto)
+                    || consumer.getMode() == permanentOff) {
                 if((consumer.getSwitchOnTime() + (consumer.getMinRunTime() * 60000)) < (Instant.now().toEpochMilli())) {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOffCmd());
+                logger.info("Set powerOff command to: " + consumer.getName());
                 }
             }
         }

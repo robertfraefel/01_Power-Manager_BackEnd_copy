@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 /**
  *<h1>Power Average</h1>
@@ -27,7 +28,7 @@ import java.util.List;
 @Service
 public class PowerAverage {
     private int size = 100;
-    private List<Integer> values;
+    private List<Integer> values = new ArrayList<>();
 
     /**
      * @param value Add new value to list

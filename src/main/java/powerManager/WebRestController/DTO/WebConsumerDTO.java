@@ -17,4 +17,5 @@ public class WebConsumerDTO {
     private Integer actualConsumption;
     private String status;
     private Long remainingOnTime;
+    private Integer mode; // 0 -> auto , 1 -> permanent On , 2 --> permanent off, 3 --> ignore consumer
 }

@@ -24,7 +24,9 @@ import powerManager.Controller.StateMachine.Model.SM_Producer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
+import static powerManager.Constants.Constants.auto;
 import static powerManager.Constants.Constants.powerOffStatus;
 
 @Getter
@@ -121,7 +123,8 @@ public class StateMachine {
                                 0,
                                 powerOffStatus,
                                 0L,
-                                0L
+                                0L,
+                                auto
                         )
                 );
             }
@@ -168,5 +171,13 @@ public class StateMachine {
     }
     private void StateStopped(){
         actual_State = State.WAIT;
+    }
+
+    public void ModeChange(Long consumerID, Integer mode){
+        for(SM_Consumer consumer : consumerList){
+            if (Objects.equals(consumer.getId(), consumerID)){
+                consumer.setMode(mode);
+            }
+        }
     }
 }
