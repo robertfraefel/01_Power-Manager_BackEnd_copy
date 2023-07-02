@@ -89,7 +89,7 @@ public class ProducerRestController {
             @ApiResponse( responseCode = "400", description = "Producer is still assigned to a configuration"),
             @ApiResponse( responseCode = "404", description = "Producer not found")} )
     @DeleteMapping("/{producerId}")
-    public ResponseEntity<?> deleteConsumer(@PathVariable long producerId){
+    public ResponseEntity<?> deleteProducer(@PathVariable long producerId){
         return producerService.deleteProducer(producerId);
     }
 }
