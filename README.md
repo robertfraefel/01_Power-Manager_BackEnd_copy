@@ -9,7 +9,8 @@ Power manager for smart home application. The power manager can handle three kin
 
 It is possible to add different devices and also different configurations. 
 Each device can be assigned to different configuration. The configuration can be loaded to the power manager. 
-All the devices and configuration will be saved in a database If a configuration is loaded and activated, the loadbalancer start to work.
+All the devices and configuration will be saved in a database. If a configuration is loaded and activated, 
+the loadbalancer start to work and balances the available power between the configured consumer devices.
 
 ## RestController for configure system:
 
@@ -71,7 +72,14 @@ All the devices and configuration will be saved in a database If a configuration
     - Producer devices
     - Consumer devices
     - Mode change
- 
+
+###  Loadbalancer:
+The loadbalancer balances the available power between the configured consumer devices. 
+Each device has a pre-configured priority in which order the devices will be turned on, if there is enough available power.
+From the actual power of all producer devices, the loadbalancer build an average of the last 100 measuring points.
+
+
+
 
 <img alt="Backend_overview.jpg" height="371" src="Backend_overview.jpg" title="Backend overview" width="500"/>
 <img alt="StateMachine.jpg" height="371" src="StateMachine.jpg" title="State machine" width="500"/>
