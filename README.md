@@ -73,6 +73,6 @@ All the devices and configuration will be saved in a database If a configuration
     - Mode change
  
 
-<img alt="Backend_overview.jpg" height="500" src="Backend_overview.jpg" title="Backend overview" width="500"/>
-![StateMachine.jpg](StateMachine.jpg)
-![PowerBalancingAlgorithmus.jpg](PowerBalancingAlgorithmus.jpg)
+<img alt="Backend_overview.jpg" height="371" src="Backend_overview.jpg" title="Backend overview" width="500"/>
+<img alt="StateMachine.jpg" height="371" src="StateMachine.jpg" title="State machine" width="500"/>
+<img alt="PowerBalancingAlgorithmus.jpg" height="371" src="PowerBalancingAlgorithmus.jpg" title="Power balancing algorithm" width="500"/>
