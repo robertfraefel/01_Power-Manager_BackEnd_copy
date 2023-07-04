@@ -73,5 +73,6 @@ All the devices and configuration will be saved in a database If a configuration
     - Mode change
  
 
-![PowerManager_DataFlow_SQL](https://github.com/AndreasBartholdi/01_Configuration_Test/assets/129902969/60f0a3f0-8a9b-44d8-ab14-32945ab68db4)
+<img alt="Backend_overview.jpg" height="500" src="Backend_overview.jpg" title="Backend overview" width="500"/>
 ![StateMachine.jpg](StateMachine.jpg)
+![PowerBalancingAlgorithmus.jpg](PowerBalancingAlgorithmus.jpg)
