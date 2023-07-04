@@ -13,7 +13,33 @@ import org.springframework.web.bind.annotation.*;
 import powerManager.Config.Service.ConfigService;
 
 import java.util.List;
-
+/**
+ *<h1>ConfigRestController</h1>
+ * Rest controller for configuration
+ *
+ *<br>
+ * Available methods:
+ *</br>
+ * <pre>
+ *     - addConfig
+ *     - getAllConfigs
+ *     - getConfig
+ *     - getAllConsumersAssignedToConfigId
+ *     - getAllProducersAssignedToConfigId
+ *     - getAllHouseConsumptionsAssignedToConfigId
+ *     - addConsumer
+ *     - addProducer
+ *     - addHouseConsumption
+ *     - deleteConsumer
+ *     - deleteProducer
+ *     - deleteHouseConsumption
+ *     - updateConfig
+ * </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 @Component
 @RestController
 @RequestMapping("/api/v1/config")
@@ -60,6 +86,7 @@ public class ConfigRestController {
     public ResponseEntity<ConfigDTO> getConfig(@PathVariable Long id) {
         return configService.getConfigDTO(id);
     }
+
     @Operation( summary = "Get all consumer assigned to configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "The query was successful"),
@@ -86,6 +113,7 @@ public class ConfigRestController {
     public ResponseEntity<?> getAllHouseConsumptionsAssignedToConfigId(@PathVariable Long configId) {
         return configService.findAllHouseConsumptionsById(configId);
     }
+
     @Operation( summary = "Assign consumer to a configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Consumer assigned to configuration"),
@@ -94,6 +122,7 @@ public class ConfigRestController {
     public ResponseEntity<?> addConsumer(@PathVariable Long configId, @PathVariable Long consumerId) {
         return configService.addConsumer(configId, consumerId);
     }
+
     @Operation( summary = "Assign producer to a configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Producer assigned to configuration"),
@@ -102,6 +131,7 @@ public class ConfigRestController {
     public ResponseEntity<?> addProducer(@PathVariable Long configId, @PathVariable Long producerId) {
        return configService.addProducer(configId, producerId);
     }
+
     @Operation( summary = "Assign House consumption to a configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "House consumption assigned to configuration"),
@@ -110,6 +140,7 @@ public class ConfigRestController {
     public ResponseEntity<?> addHouseConsumption(@PathVariable Long configId, @PathVariable Long houseConsumptionId) {
         return configService.addHouseConsumption(configId, houseConsumptionId);
     }
+
     @Operation( summary = "Delete consumer from a configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Consumer deleted from configuration"),
@@ -118,6 +149,7 @@ public class ConfigRestController {
     public ResponseEntity<?>  deleteConsumer(@PathVariable Long configId, @PathVariable Long consumerId) {
         return configService.deleteConsumer(configId, consumerId);
     }
+
     @Operation( summary = "Delete producer from a configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Producer deleted from configuration"),
@@ -126,6 +158,7 @@ public class ConfigRestController {
     public ResponseEntity<?> deleteProducer(@PathVariable Long configId, @PathVariable Long producerId) {
         return configService.deleteProducer(configId, producerId);
     }
+
     @Operation( summary = "Delete House consumption from a configuration" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "House consumption deleted from configuration"),
@@ -134,6 +167,7 @@ public class ConfigRestController {
     public ResponseEntity<?> deleteHouseConsumption(@PathVariable Long configId, @PathVariable Long houseConsumptionId) {
         return configService.deleteHouseConsumption(configId, houseConsumptionId);
     }
+
     @Operation( summary = "Update a Configuration by its id" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Configuration found",
@@ -145,5 +179,14 @@ public class ConfigRestController {
     @PutMapping("/{id}")
     public ResponseEntity<?> updateConfig(@PathVariable long id, @RequestBody ConfigDTO config) {
         return configService.updateConfig(id, config);
+    }
+
+    @Operation( summary = "Delete config" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "Configuration deleted"),
+            @ApiResponse( responseCode = "404", description = "Configuration not deleted") } )
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteConfig(@PathVariable Long id) {
+        return configService.deleteConfig(id);
     }
 }

@@ -13,7 +13,27 @@ import powerManager.Config.DTO.ProducerDTO;
 import powerManager.Config.Service.ProducerService;
 
 import java.util.List;
-
+/**
+ *<h1>ProducerRestController</h1>
+ * Rest controller for producer devices
+ *
+ *<br>
+ * Available methods:
+ *</br>
+ * <pre>
+ *     - addProducer
+ *     - getAllProducer
+ *     - getProducer
+ *     - getAllProducerWithConfigId (Do not use - will be deprecated soon)
+ *     - updateProducer
+ *     - deleteProducer
+ *
+ * </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 @Component
 @RestController
 @RequestMapping("/api/v1/producer")
@@ -34,7 +54,7 @@ public class ProducerRestController {
             @ApiResponse( responseCode = "400", description = "Invalid id",
                     content = @Content )} )
     @PostMapping("")
-    public String addProducer(@RequestBody ProducerDTO newProducer){
+    public ResponseEntity<?> addProducer(@RequestBody ProducerDTO newProducer){
         return producerService.addProducerDTO(newProducer);
     }
 
@@ -45,7 +65,7 @@ public class ProducerRestController {
                             schema = @Schema( implementation = ProducerDTO.class ) ) } ),
     } )
     @GetMapping("")
-    public List<ProducerDTO> getAllProducer(){
+    public ResponseEntity<List<ProducerDTO>> getAllProducer(){
         return producerService.getAllProducerDTO();
     }
 
@@ -57,7 +77,7 @@ public class ProducerRestController {
             @ApiResponse( responseCode = "404", description = "Producer not found",
                     content = @Content ) } )
     @GetMapping("{producerId}")
-    public ProducerDTO getProducer(@PathVariable Long producerId){
+    public ResponseEntity<ProducerDTO> getProducer(@PathVariable Long producerId){
         return producerService.getProducerDTO(producerId);
     }
 
@@ -67,7 +87,7 @@ public class ProducerRestController {
                     content = { @Content( mediaType = "application/json",
                             schema = @Schema( implementation = ProducerDTO.class ) ) } ),} )
     @GetMapping("config/{configId}")
-    public List<ProducerDTO> getAllProducerWithConfigId(@PathVariable Long configId){
+    public ResponseEntity<List<ProducerDTO>> getAllProducerWithConfigId(@PathVariable Long configId){
         return producerService.getAllProducerWithConfigId((configId));
     }
 

@@ -6,7 +6,22 @@ import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
-
+/**
+ *<h1>ProducerConfig entity</h1>
+ * The ProducerConfig entity:
+ * <br>
+ * <pre>
+ * - ID
+ * - name
+ * - URL_actualPower
+ * - URL_actualConsumption
+ *</pre>
+ * <br>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @AllArgsConstructor

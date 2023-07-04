@@ -15,7 +15,18 @@ import powerManager.Config.Exception.ProducerNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+/**
+ *<h1>Producer Service </h1>
+ * Handles the the Producer devices. Producer devices can be added updated and deleted
+ * <br>
+ * <br>
+ * <b>NOTE: Producer devices will be stored at the database</b>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   11.06.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @Setter
@@ -31,18 +42,17 @@ public class ProducerService {
         this.producerRepository = producerRepository;
     }
 
-    public String addProducer(ProducerConfig producer){
+    public ResponseEntity<?> addProducer(ProducerConfig producer){
 
         boolean producerExists = producerRepository.findById(producer.getId()).isPresent();
         if(producerExists){
-            throw new ProducerNotFoundException("Producer ID already exists");
+            return ResponseEntity.badRequest().body("Producer ID already exists");
         }
-
         producerRepository.save(producer);
-        return "Producer added";
+        return ResponseEntity.ok(producer);
     }
 
-    public String addProducerDTO (ProducerDTO producerDTO) {
+    public ResponseEntity<?>  addProducerDTO (ProducerDTO producerDTO) {
         return addProducer(new ProducerConfig(
                 producerDTO.getId(),
                 producerDTO.getName(),
@@ -52,27 +62,27 @@ public class ProducerService {
         );
     }
 
-    public ProducerDTO getProducerDTO(Long producerId){
+    public ResponseEntity<ProducerDTO> getProducerDTO(Long producerId){
         ProducerConfig producer = producerRepository.findById(producerId)
-                .orElseThrow(()-> new ProducerNotFoundException("Get not succesfull: producer with id =" + producerId + " not found"));
-        return ProducerToDTO.fromDomain(producer);
+                .orElseThrow(()-> new ProducerNotFoundException("Get not successful: producer with id =" + producerId + " not found"));
+        return ResponseEntity.ok(ProducerToDTO.fromDomain(producer));
     }
 
-    public List<ProducerDTO> getAllProducerWithConfigId(Long configId){
+    public ResponseEntity<List<ProducerDTO>> getAllProducerWithConfigId(Long configId){
         List<ProducerConfig> allProducer = producerRepository.findProducersByConfigurationsId(configId);
         List<ProducerDTO> allProducerDTO = new ArrayList<>();
         for( ProducerConfig producer : allProducer){
             allProducerDTO.add(ProducerToDTO.fromDomain(producer));
         }
-        return allProducerDTO;
+        return ResponseEntity.ok(allProducerDTO);
     }
-    public List<ProducerDTO> getAllProducerDTO(){
+    public ResponseEntity<List<ProducerDTO>> getAllProducerDTO(){
         List<ProducerConfig> allProducer  = producerRepository.findAll();
         List<ProducerDTO> allProducerDTO = new ArrayList<>();
         for( ProducerConfig producer : allProducer){
             allProducerDTO.add(ProducerToDTO.fromDomain(producer));
         }
-        return allProducerDTO;
+        return ResponseEntity.ok(allProducerDTO);
     }
 
     public ResponseEntity<?> updateProducer(Long producerId, ProducerDTO producerDTO){

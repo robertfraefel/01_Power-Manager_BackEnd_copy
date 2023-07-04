@@ -15,7 +15,16 @@ import powerManager.WebRestController.DTO.WebProducerToDTO;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ *<h1>Config WebProducerService</h1>
+ * Service for all active producer devices
+ * <br>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @Setter

@@ -6,5 +6,4 @@ import powerManager.Config.Entities.Config;
 
 @Repository
 public interface ConfigRepository extends JpaRepository<Config, Long>{
-    //Config findById(long id);
 }

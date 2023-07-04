@@ -21,9 +21,8 @@ import powerManager.Config.Repositories.ProducerRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 /**
- *<h1>Config service</h1>
+ *<h1>Config Service</h1>
  * Handles the the configurations. Configurations can be added and deleted
  * <br>
  * Producer and consumer can be assigned to a configuration
@@ -132,6 +131,7 @@ public class ConfigService {
         else
             throw new HouseConsumptionNotFoundException("Allocation of houseConsumption not successful: houseConsumption with id = " + houseConsumptionId + " already assigned to config with id " + configId);
     }
+
     public ResponseEntity<?> findAllConsumerById(Long configId){
         configRepository.findById(configId)
                 .orElseThrow(()-> new ConfigNotFoundException("The query was not successful: config with id = " + configId + " not found"));
@@ -145,13 +145,13 @@ public class ConfigService {
         List<ProducerConfig> producerList = producerRepository.findProducersByConfigurationsId(configId);
         return ResponseEntity.ok(producerList);
     }
+
     public ResponseEntity<?> findAllHouseConsumptionsById(Long configId){
         configRepository.findById(configId)
                 .orElseThrow(()-> new ConfigNotFoundException("The query was not successful: config with id = " + configId + " not found"));
         List<HouseConsumptionConfig> houseConsumptionList = houseConsumptionRepository.findHouseConsumptionByConfigurationsId(configId);
         return ResponseEntity.ok(houseConsumptionList);
     }
-
 
     public ResponseEntity<?> deleteConsumer(Long configId,Long consumerId){
             Config config = configRepository.findById(configId)
@@ -198,6 +198,13 @@ public class ConfigService {
         configRepository.save(config);
 
         return ResponseEntity.ok(ConfigToDTO.fromDomain(config));
+    }
+
+    public ResponseEntity<?> deleteConfig(Long configId){
+        Config config = configRepository.findById(configId)
+                .orElseThrow(()-> new ConfigNotFoundException("Delete of consumer not successful: config with id = " + configId + " not found"));
+        configRepository.delete(config);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
 

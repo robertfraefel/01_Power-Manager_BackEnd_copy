@@ -20,7 +20,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static powerManager.Constants.Constants.*;
-
+/**
+ *<h1>Config WebConsumerService</h1>
+ * Service for all active consumer devices
+ * <br>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @Setter
 @Getter

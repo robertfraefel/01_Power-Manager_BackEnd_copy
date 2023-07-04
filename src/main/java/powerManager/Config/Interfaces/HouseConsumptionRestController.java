@@ -14,7 +14,27 @@ import powerManager.Config.DTO.ProducerDTO;
 import powerManager.Config.Service.HouseConsumptionService;
 
 import java.util.List;
-
+/**
+ *<h1>HouseConsumptionRestController</h1>
+ * Rest controller for house consumption devices
+ *
+ *<br>
+ * Available methods:
+ *</br>
+ * <pre>
+ *     - addHouseConsumption
+ *     - getAllHouseConsumption
+ *     - getHouseConsumption
+ *     - getAllHouseConsumptionWithConfigId (Do not use - will be deprecated soon)
+ *     - updateHouseConsumption
+ *     - deleteHouseConsumption
+ *
+ * </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 @Component
 @RestController
 @RequestMapping("/api/v1/houseConsumption")

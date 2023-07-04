@@ -13,7 +13,27 @@ import powerManager.Config.DTO.ConsumerDTO;
 import powerManager.Config.Service.ConsumerService;
 
 import java.util.List;
-
+/**
+ *<h1>ConsumerRestController</h1>
+ * Rest controller for conusmer devices
+ *
+ *<br>
+ * Available methods:
+ *</br>
+ * <pre>
+ *     - addConsumer
+ *     - getAllConsumer
+ *     - getConsumer
+ *     - getAllConsumerWithConfigId (Do not use - will be deprecated soon)
+ *     - updateConsumer
+ *     - deleteConsumer
+ *
+ * </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 @Component
 @RestController
 @RequestMapping("/api/v1/consumer")

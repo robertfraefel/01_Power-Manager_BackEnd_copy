@@ -5,7 +5,26 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.util.HashSet;
 import java.util.Set;
-
+/**
+ *<h1>ConsumerConfig entity</h1>
+ * The ConsumerConfig entity:
+ * <br>
+ * <pre>
+ * - ID
+ * - name
+ * - priority
+ * - expectedConsumption
+ * - minRunTime
+ * - URL_powerOnCmd
+ * - URL_powerOffCmd
+ * - URL_actualConsumption
+ *</pre>
+ * <br>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 
 //LOMBOK
 @NoArgsConstructor

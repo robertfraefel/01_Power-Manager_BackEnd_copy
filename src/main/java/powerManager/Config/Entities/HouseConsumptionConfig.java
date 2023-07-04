@@ -9,7 +9,21 @@ import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.Set;
-
+/**
+ *<h1>HouseConsumptionConfig entity</h1>
+ * The HouseConsumptionConfig entity:
+ * <br>
+ * <pre>
+ * - ID
+ * - name
+ * - URL_totalConsumption
+ *</pre>
+ * <br>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @AllArgsConstructor
