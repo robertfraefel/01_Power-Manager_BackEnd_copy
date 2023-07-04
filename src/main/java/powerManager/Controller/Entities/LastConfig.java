@@ -5,7 +5,20 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
+/**
+ *<h1>LastConfig entity</h1>
+ * The LastConfig entity:
+ * <br>
+ * <pre>
+ * - ID
+ * - name
+ *</pre>
+ * <br>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @AllArgsConstructor

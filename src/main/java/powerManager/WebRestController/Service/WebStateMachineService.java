@@ -13,7 +13,16 @@ import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Controller.Entities.LastConfig;
 import powerManager.Controller.Repositories.LastConfigRepository;
 import powerManager.Controller.StateMachine.StateMachine;
-
+/**
+ *<h1>Config WebStateMachineService</h1>
+ * Service for statemachine
+ * <br>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @Setter
 @Getter

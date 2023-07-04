@@ -6,7 +6,23 @@ import lombok.*;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-
+/**
+ *<h1>Config entity</h1>
+ * The config entity:
+ * <br>
+ * <pre>
+ * - ID
+ * - name
+ * - ConsumerConfig (ManyToMany relation)
+ * - ProducerConfig (ManyToMany relation)
+ * - HouseConsumptionConfig (ManyToMany relation)
+ *</pre>
+ * <br>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @AllArgsConstructor

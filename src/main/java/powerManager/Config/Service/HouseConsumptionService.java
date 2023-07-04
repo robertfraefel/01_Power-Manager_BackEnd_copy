@@ -16,7 +16,18 @@ import powerManager.Config.Repositories.HouseConsumptionRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+/**
+ *<h1>HouseConsumption Service </h1>
+ * Handles the the house consumption devices. House consumption devices can be added updated and deleted
+ * <br>
+ * <br>
+ * <b>NOTE: HouseConsumption devices will be stored at the database</b>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   11.06.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @Setter
@@ -42,7 +53,7 @@ public class HouseConsumptionService {
         return ResponseEntity.ok(houseConsumption);
     }
 
-    public ResponseEntity<?>  addHouseConsumptionDTO (HouseConsumptionDTO houseConsumptionDTO) {
+    public ResponseEntity<?> addHouseConsumptionDTO (HouseConsumptionDTO houseConsumptionDTO) {
         return addHouseConsumption(new HouseConsumptionConfig(
                 houseConsumptionDTO.getId(),
                 houseConsumptionDTO.getName(),
@@ -65,6 +76,7 @@ public class HouseConsumptionService {
         }
         return ResponseEntity.ok(allHouseConsumptionDTO);
     }
+
     public ResponseEntity<List<HouseConsumptionDTO>> getAllHouseConsumptionDTO(){
         List<HouseConsumptionConfig> allHouseConsumption  = houseConsumptionRepository.findAll();
         List<HouseConsumptionDTO> allHouseConsumptionDTO = new ArrayList<>();
@@ -73,6 +85,7 @@ public class HouseConsumptionService {
         }
         return ResponseEntity.ok(allHouseConsumptionDTO);
     }
+
     public ResponseEntity<?> updateHouseConsumption(Long houseConsumptionId, HouseConsumptionDTO houseConsumptionDTO){
         if(houseConsumptionDTO.getId() != null && !houseConsumptionDTO.getId().equals(houseConsumptionId))
             return new ResponseEntity<>( "Path variable of id is not equal to consumer id", HttpStatus.CONFLICT );

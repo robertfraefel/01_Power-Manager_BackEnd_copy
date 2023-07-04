@@ -1,8 +1,16 @@
 package powerManager.Controller.StateMachine.Model;
 
 import lombok.*;
-
-
+/**
+ *<h1>SM_Consumer</h1>
+ * SM_Consumer class
+ *
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 //LOMBOK
 @Getter
 @Setter

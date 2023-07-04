@@ -8,6 +8,5 @@ import java.util.List;
 
 @Repository
 public interface ProducerRepository extends JpaRepository<ProducerConfig, Long> {
-    //ProducerConfig findById(long id);
     List<ProducerConfig> findProducersByConfigurationsId(long id);
 }

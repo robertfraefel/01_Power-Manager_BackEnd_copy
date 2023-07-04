@@ -15,7 +15,18 @@ import powerManager.Config.Repositories.ConsumerRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+/**
+ *<h1>Consumer Service </h1>
+ * Handles the the consumer devices. Consumer devices can be added updated and deleted
+ * <br>
+ * <br>
+ * <b>NOTE: Consumer devices will be stored at the database</b>
+ * <pre></pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   11.06.2023
+ */
 //LOMBOK
 @NoArgsConstructor
 @Setter
@@ -70,6 +81,7 @@ public class ConsumerService {
         }
         return ResponseEntity.ok(allConsumerDTO);
     }
+
     public ResponseEntity<List<ConsumerDTO>> getAllConsumerDTO(){
         List<ConsumerConfig> allConsumer = consumerRepository.findAll();
         List<ConsumerDTO> allConsumerDTO = new ArrayList<>();
@@ -78,6 +90,7 @@ public class ConsumerService {
         }
         return ResponseEntity.ok(allConsumerDTO);
     }
+
     public ResponseEntity<?> updateConsumer(Long consumerId, ConsumerDTO consumerDTO){
         if(consumerDTO.getId() != null && !consumerDTO.getId().equals(consumerId))
             return new ResponseEntity<>( "Path variable of id is not equal to consumer id", HttpStatus.CONFLICT );
@@ -99,6 +112,7 @@ public class ConsumerService {
         consumerRepository.save(consumer);
         return ResponseEntity.ok(ConsumerToDTO.fromDomain(consumer));
     }
+
     public ResponseEntity<?> deleteConsumer(Long consumerId){
         Optional<ConsumerConfig> maybeConfig = consumerRepository.findById(consumerId);
         if ( maybeConfig.isEmpty() )

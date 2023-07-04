@@ -13,7 +13,6 @@ import java.time.Instant;
 import java.util.List;
 
 import static powerManager.Constants.Constants.*;
-
 /**
  *<h1>Loadbalancer</h1>
  * Balances the available power
@@ -21,9 +20,12 @@ import static powerManager.Constants.Constants.*;
  * <br>
  * <b>NOTE: Decisions made by</b>
  * <pre>
+ *  - Available power
+ *  - Expected consumption
  *  - Priority
  *  - Minimum runtime
  *  - ON and OFF state
+ *  - mode
  *
  *  </pre>
  *  © Power-Manager Team
@@ -62,7 +64,7 @@ public class LoadBalancer {
      * @param houseConsumptionList List of house consumption devices
      * @return Total available power
      */
-    private Integer calculateTotalAvailablePower(List<SM_Producer> producerList, List<SM_HouseConsumption> houseConsumptionList){
+    public Integer calculateTotalAvailablePower(List<SM_Producer> producerList, List<SM_HouseConsumption> houseConsumptionList){
         power = 0;
         for(SM_Producer producer : producerList){
             if(producer.getActualPower() != null) {
@@ -89,7 +91,7 @@ public class LoadBalancer {
      * @param ConsumerList List of all consumers
      * @return Total expected consumption of all consumer devices
      */
-    private Integer calculateTotalExpectedConsumption(List<SM_Consumer> ConsumerList){
+    public Integer calculateTotalExpectedConsumption(List<SM_Consumer> ConsumerList){
         expectedConsumption = 0;
         for(SM_Consumer consumer : ConsumerList){
             expectedConsumption += consumer.getExpectedConsumption();
@@ -104,9 +106,6 @@ public class LoadBalancer {
     public void getActualConsumption(List<SM_Consumer> consumerList){
         for (SM_Consumer smConsumer : consumerList) {
             ioBrokerConsumerService.getActualConsumption(smConsumer);
-            //System.out.println("Consumer "+  smConsumer.getName() + " URL: " + smConsumer.getURL_actualConsumption());
-            //System.out.println("Consumer "+  smConsumer.getName() + " consumption: " + smConsumer.getActualConsumption());
-
         }
     }
     /**
@@ -137,18 +136,18 @@ public class LoadBalancer {
      * @param consumerList List of all consumers
      */
     public void setRemainingOnTime (List<SM_Consumer> consumerList) {
-        long remainaingTime = 0L;
+        long remainingTime = 0L;
         for (SM_Consumer smConsumer : consumerList) {
             if (smConsumer.getStatus().equals(powerOnStatus)) {
-                remainaingTime = smConsumer.getSwitchOnTime() + (smConsumer.getMinRunTime() * 60000) - Instant.now().toEpochMilli();
-                remainaingTime = remainaingTime / 60000;
-                System.out.println(remainaingTime);
-                if (remainaingTime > 0L) {
-                    smConsumer.setRemainingOnTime(remainaingTime);
+                remainingTime = smConsumer.getSwitchOnTime() + (smConsumer.getMinRunTime() * 60000) - Instant.now().toEpochMilli();
+                remainingTime = remainingTime / 60000;
+                System.out.println(remainingTime);
+                if (remainingTime > 0L) {
+                    smConsumer.setRemainingOnTime(remainingTime);
                 } else {
                     smConsumer.setRemainingOnTime(0L);
                 }
-            } else smConsumer.setRemainingOnTime(-1L);
+            } else smConsumer.setRemainingOnTime(0L);
         }
     }
     /**

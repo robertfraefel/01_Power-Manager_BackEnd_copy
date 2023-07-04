@@ -11,18 +11,23 @@ import java.util.Arrays;
 
 /**
  *<h1>Power-Manager for SmartHome application</h1>
- *
- * <br>
- * <br>
- * <b>NOTE:</b>
+ * Power manager for smart home application. The power manager can handle three kind of devices:
  * <pre>
- *  -
- *
+ *     - consumer
+ *     - producer
+ *     - house consumption
+ * </pre>
+ * It is possible to add different devices and also different configurations.
+ * Each device can be assigned to different configuration. The configuration can be loaded to the power manager.
+ * All the devices and configuration will be saved in a database
+ * If a configuration is loaded and activated, the loadbalancer start to work.
+ * <br>
+ * <br>
  *  </pre>
  *  © Power-Manager Team
  * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
  * @version 1.0
- * @since   11.06.2023
+ * @since   03.07.2023
  */
 @SpringBootApplication
 @EnableScheduling

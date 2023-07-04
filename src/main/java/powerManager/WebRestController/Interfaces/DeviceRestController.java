@@ -19,7 +19,26 @@ import powerManager.WebRestController.Service.WebProducerService;
 import powerManager.WebRestController.Service.WebStateMachineService;
 
 import java.util.List;
-
+/**
+ *<h1>DeviceRestController</h1>
+ * Rest controller for running devices
+ *
+ *<br>
+ * Available methods:
+ *</br>
+ * <pre>
+ *     - getConsumers
+ *     - getProducers
+ *     - setConfig
+ *     - setCommand
+ *     - getControllerStatus
+ *     - changeMode
+ * </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   03.07.2023
+ */
 @Component
 @RestController
 @RequestMapping("/api/v1/web")
@@ -84,7 +103,7 @@ public class DeviceRestController {
     @Operation( summary = "Change mode of consumer" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Mode sent")})
-    @GetMapping("/consumer/{id}/{mode}")
+    @PutMapping("/consumer/{id}/{mode}")
     public ResponseEntity<String> changeMode(@PathVariable Long id, @PathVariable Integer mode){
        return consumerService.setConsumerMode(id, mode);
     }

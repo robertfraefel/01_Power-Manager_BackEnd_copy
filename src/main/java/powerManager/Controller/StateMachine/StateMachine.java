@@ -27,7 +27,27 @@ import java.util.List;
 import java.util.Objects;
 
 import static powerManager.Constants.Constants.*;
-
+/**
+ *<h1>StateMachine</h1>
+ * Run in an 5 second cycle.
+ * <br>
+ * <br>
+ * <b>NOTE: Available states</b>
+ * <pre>
+ *  - WAIT
+ *      * Wait for start command
+ *  - INIT
+ *      * Get all information from the database
+ *  - RUNNING
+ *      * Call Loadbalancer
+ *  - STOPPED
+ *
+ *  </pre>
+ *  © Power-Manager Team
+ * @author  Fraefel Robert, Steiner Daniel,Bartholdi Andreas
+ * @version 1.0
+ * @since   14.06.2023
+ */
 @Getter
 @Setter
 @Controller
@@ -88,7 +108,8 @@ public class StateMachine {
     }
 
     /**
-     * State Wait. Wait for a manual command to start the load balancer
+     * State Wait. Wait for a manual command to start the load balancer.
+     * <br>
      * If a config was loaded before, load last config and start load balancer
      */
     private void StateWait(){
@@ -104,6 +125,9 @@ public class StateMachine {
         }
 
     }
+    /**
+     * State Init. Get all information from the database and generate new list of consumer, producer and houseConsumption devices
+     */
     private void StateInit() {
         if (commandRun) {
             consumerList.clear();
@@ -158,6 +182,9 @@ public class StateMachine {
 
         } else actual_State = State.STOPPED;
     }
+    /**
+     * State Running. Run the loadbalancer
+     */
     private void StateRunning() {
         if (commandRun) {
             loadBalancer.getActualConsumption(consumerList);
@@ -170,6 +197,9 @@ public class StateMachine {
         }
         else actual_State = State.STOPPED;
     }
+    /**
+     * State Stop. Go to State Wait
+     */
     private void StateStopped(){
         actual_State = State.WAIT;
     }

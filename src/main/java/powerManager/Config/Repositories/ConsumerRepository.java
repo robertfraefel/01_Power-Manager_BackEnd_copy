@@ -8,7 +8,6 @@ import java.util.List;
 
 @Repository
 public interface ConsumerRepository  extends JpaRepository<ConsumerConfig, Long> {
-    //ConsumerConfig findById(long id);
     List<ConsumerConfig> findConsumersByConfigurationsId(long id);
 }
 
