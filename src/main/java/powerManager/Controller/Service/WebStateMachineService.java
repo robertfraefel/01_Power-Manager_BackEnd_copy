@@ -1,4 +1,4 @@
-package powerManager.WebRestController.Service;
+package powerManager.Controller.Service;
 
 import lombok.Getter;
 import lombok.Setter;

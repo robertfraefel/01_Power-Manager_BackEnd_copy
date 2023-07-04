@@ -1,4 +1,4 @@
-package powerManager.Config.OpenAPI;
+package powerManager.Util.OpenAPI;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.models.OpenAPI;

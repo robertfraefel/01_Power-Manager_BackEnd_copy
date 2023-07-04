@@ -30,7 +30,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class HouseConsumptionServiceTest {
     private final HouseConsumptionService houseConsumptionService;
     HouseConsumptionDTO houseConsumptionDTO;
-    HouseConsumptionDTO updatedHouseConsumptionDTO;
     HouseConsumptionConfig houseConsumption;
 
 
@@ -51,11 +50,6 @@ class HouseConsumptionServiceTest {
         houseConsumptionDTO = new HouseConsumptionDTO(
                 1L,
                 "TestHouseConsumption",
-                "http://192.168.1.46:8087/set/javascript.0.Verbrauchsoptimierung.PowerSwitchBoiler?value=1"
-        );
-        updatedHouseConsumptionDTO = new HouseConsumptionDTO(
-                1L,
-                "TestHouseConsumption_update",
                 "http://192.168.1.46:8087/set/javascript.0.Verbrauchsoptimierung.PowerSwitchBoiler?value=1"
         );
     }

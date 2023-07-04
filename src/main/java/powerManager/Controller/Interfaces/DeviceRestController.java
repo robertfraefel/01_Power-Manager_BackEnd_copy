@@ -1,4 +1,4 @@
-package powerManager.WebRestController.Interfaces;
+package powerManager.Controller.Interfaces;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -12,11 +12,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
-import powerManager.WebRestController.DTO.WebConsumerDTO;
-import powerManager.WebRestController.DTO.WebProducerDTO;
-import powerManager.WebRestController.Service.WebConsumerService;
-import powerManager.WebRestController.Service.WebProducerService;
-import powerManager.WebRestController.Service.WebStateMachineService;
+import powerManager.Controller.DTO.WebConsumerDTO;
+import powerManager.Controller.DTO.WebProducerDTO;
+import powerManager.Controller.Service.WebConsumerService;
+import powerManager.Controller.Service.WebProducerService;
+import powerManager.Controller.Service.WebStateMachineService;
 
 import java.util.List;
 /**

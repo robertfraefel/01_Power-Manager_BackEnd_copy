@@ -1,4 +1,4 @@
-package powerManager.Controller.IoBroker.Service;
+package powerManager.Controller.IoBroker;
 
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -91,7 +91,7 @@ public class IoBrokerConsumerService {
      * @param uri URI as string of the endpoint
      * @return (Integer) response as HTTPStatus
      */
-    public Integer setPowerCommand(String uri) {
+    public void setPowerCommand(String uri) {
         postResponseMono = webClient
                             .get()
                             .uri(uri)
@@ -106,8 +106,6 @@ public class IoBrokerConsumerService {
             System.out.println("uri " + uri + " not reachable");
             postResponseFromClient = HttpStatus.BAD_REQUEST.value();
         });
-        return postResponseFromClient;
-
     }
 }
 
