@@ -79,8 +79,12 @@ Each device has a pre-configured priority in which order the devices will be tur
 From the actual power of all producer devices, the loadbalancer build an average of the last 100 measuring points.
 
 
-
-
+###  Diagrams:
+-Backend overview:
 <img alt="Backend_overview.jpg" height="371" src="Backend_overview.jpg" title="Backend overview" width="500"/>
+
+-Statemachine:
 <img alt="StateMachine.jpg" height="371" src="StateMachine.jpg" title="State machine" width="500"/>
+
+-Power-balancing
 <img alt="PowerBalancingAlgorithmus.jpg" height="371" src="PowerBalancingAlgorithmus.jpg" title="Power balancing algorithm" width="500"/>
