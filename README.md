@@ -53,14 +53,14 @@ the loadbalancer start to work and balances the available power between the conf
         - updateHouseConsumption
         - deleteHouseConsumption
 
-###  Save to SQL Database:
+###  SQL Database:
 
     - Configuration
     - Producer devices
     - Consumer devices
     - House consumption devices
 
-###  Get Data from IO-Broker:
+###  IO-Broker:
 
     - Get all devices from repository and get corresponding data form IO Broker
     - Save data in new object
@@ -74,17 +74,20 @@ the loadbalancer start to work and balances the available power between the conf
     - Mode change
 
 ###  Loadbalancer:
-The loadbalancer balances the available power between the configured consumer devices. 
-Each device has a pre-configured priority in which order the devices will be turned on, if there is enough available power.
-From the actual power of all producer devices, the loadbalancer build an average of the last 100 measuring points.
+    - The loadbalancer balances the available power between the configured consumer devices. 
+    Each device has a pre-configured priority in which order the devices will be turned on, if there is enough available power.
+    From the actual power of all producer devices, the loadbalancer build an average of the last 100 measuring points.
 
 
 ###  Diagrams:
--Backend overview:
+    -Backend overview:
+
 <img alt="Backend_overview.jpg" height="371" src="Backend_overview.jpg" title="Backend overview" width="500"/>
 
--Statemachine:
+    -Statemachine:
+
 <img alt="StateMachine.jpg" height="371" src="StateMachine.jpg" title="State machine" width="500"/>
 
--Power-balancing
+    -Power-balancing:
+
 <img alt="PowerBalancingAlgorithmus.jpg" height="371" src="PowerBalancingAlgorithmus.jpg" title="Power balancing algorithm" width="500"/>
