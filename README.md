@@ -74,4 +74,4 @@ All the devices and configuration will be saved in a database If a configuration
  
 
 ![PowerManager_DataFlow_SQL](https://github.com/AndreasBartholdi/01_Configuration_Test/assets/129902969/60f0a3f0-8a9b-44d8-ab14-32945ab68db4)
-[Struktogramme.pdf.url](..%2F..%2FUsers%2Fandre%2FAppData%2FLocal%2FTemp%2FStruktogramme.pdf.url)
+[Struktogramme.pdf](Struktogramme.pdf)
