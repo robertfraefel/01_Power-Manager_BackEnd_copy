@@ -68,7 +68,7 @@ public class LoadBalancer {
      * @return Total available power
      */
     public Integer calculateTotalAvailablePower(List<SM_Producer> producerList, List<SM_HouseConsumption> houseConsumptionList){
-        power = -1;
+        power =0;
         consumption = 0;
         for(SM_Producer producer : producerList){
             if(producer.getActualPower() != null) {
@@ -86,7 +86,7 @@ public class LoadBalancer {
             }
         }
         logger.info("Total consumption from house: " + consumption);
-        consumptionAverage.addValue(power);
+        consumptionAverage.addValue(consumption);
         consumption = consumptionAverage.getAverage();
         logger.info("Average consumption from house: " + consumption);
 

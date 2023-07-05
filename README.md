@@ -90,4 +90,4 @@ the loadbalancer start to work and balances the available power between the conf
 
     -Power-balancing:
 
-<img alt="PowerBalancingAlgorithmus.jpg" height="371" src="PowerBalancingAlgorithmus.jpg" title="Power balancing algorithm" width="500"/>![Backend_overview.jpg](..%2F..%2FUsers%2Fandre%2FDownloads%2FStruktogramme-images%2FBackend_overview.jpg)
+<img alt="PowerBalancingAlgorithmus.jpg" height="371" src="PowerBalancingAlgorithmus.jpg" title="Power balancing algorithm" width="500"/>
