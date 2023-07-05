@@ -99,16 +99,17 @@ public class ConsumerService {
         if ( maybeConfig.isEmpty() )
             return new ResponseEntity<>( "Unable to update consumer with given id " + consumerId,HttpStatus.NOT_FOUND );
 
-        ConsumerConfig consumer = new ConsumerConfig(
-                consumerDTO.getId(),
-                consumerDTO.getName(),
-                consumerDTO.getPriority(),
-                consumerDTO.getExpectedConsumption(),
-                consumerDTO.getMinRunTime(),
-                consumerDTO.getURL_powerOnCmd(),
-                consumerDTO.getURL_powerOffCmd(),
-                consumerDTO.getURL_actualConsumption()
-        );
+        ConsumerConfig consumer = consumerRepository.findById(consumerId).orElseThrow();
+
+        consumer.setId(consumerDTO.getId());
+        consumer.setName(consumerDTO.getName());
+        consumer.setPriority(consumerDTO.getPriority());
+        consumer.setExpectedConsumption(consumerDTO.getExpectedConsumption());
+        consumer.setMinRunTime(consumerDTO.getMinRunTime());
+        consumer.setURL_powerOnCmd(consumerDTO.getURL_powerOnCmd());
+        consumer.setURL_powerOffCmd(consumerDTO.getURL_powerOffCmd());
+        consumer.setURL_actualConsumption(consumerDTO.getURL_actualConsumption());
+
         consumerRepository.save(consumer);
         return ResponseEntity.ok(ConsumerToDTO.fromDomain(consumer));
     }

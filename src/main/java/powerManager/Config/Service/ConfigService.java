@@ -191,9 +191,9 @@ public class ConfigService {
         if ( maybeConfig.isEmpty() )
                 return new ResponseEntity<>( "Unable to update config with given id " + ConfigId,HttpStatus.NOT_FOUND );
 
-        Config config = new Config(
-                                configDTO.getId(),
-                                configDTO.getName());
+        Config config = configRepository.findById(ConfigId).orElseThrow();
+        config.setId(config.getId());
+        config.setName(configDTO.getName());
 
         configRepository.save(config);
 

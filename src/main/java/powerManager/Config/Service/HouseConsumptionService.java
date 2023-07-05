@@ -94,11 +94,12 @@ public class HouseConsumptionService {
         if ( maybeConfig.isEmpty() )
             return new ResponseEntity<>( "Unable to update consumer with given id " + houseConsumptionId,HttpStatus.NOT_FOUND );
 
-        HouseConsumptionConfig houseConsumption = new HouseConsumptionConfig(
-                houseConsumptionDTO.getId(),
-                houseConsumptionDTO.getName(),
-                houseConsumptionDTO.getURL_totalConsumption()
-        );
+        HouseConsumptionConfig houseConsumption = houseConsumptionRepository.findById(houseConsumptionId).orElseThrow();
+
+        houseConsumption.setId(houseConsumptionDTO.getId());
+        houseConsumption.setName(houseConsumptionDTO.getName());
+        houseConsumption.setURL_totalConsumption(houseConsumptionDTO.getURL_totalConsumption());
+
         houseConsumptionRepository.save(houseConsumption);
         return ResponseEntity.ok(HouseConsumptionToDTO.fromDomain(houseConsumption));
     }

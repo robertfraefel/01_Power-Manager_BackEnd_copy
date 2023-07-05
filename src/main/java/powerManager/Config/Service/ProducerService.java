@@ -93,12 +93,13 @@ public class ProducerService {
         if ( maybeConfig.isEmpty() )
             return new ResponseEntity<>( "Unable to update producer with given id " + producerId,HttpStatus.NOT_FOUND );
 
-        ProducerConfig producer = new ProducerConfig(
-                producerDTO.getId(),
-                producerDTO.getName(),
-                producerDTO.getURL_actualPower(),
-                producerDTO.getURL_actualConsumption()
-        );
+        ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
+
+        producer.setId(producerDTO.getId());
+        producer.setName(producerDTO.getName());
+        producer.setURL_actualPower(producerDTO.getURL_actualPower());
+        producer.setURL_actualConsumption(producer.getURL_actualConsumption());
+
         producerRepository.save(producer);
         return ResponseEntity.ok(ProducerToDTO.fromDomain(producer));
     }
