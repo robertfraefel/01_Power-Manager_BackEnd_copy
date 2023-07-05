@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 /**
- *<h1>Power Average</h1>
- * Save the last 100 measuring points if the produced power and build the average
+ *<h1>Average</h1>
+ * Save the last 100 measuring points if a value and build the average
  * <br>
  * <br>
  *  </pre>
@@ -26,7 +26,7 @@ import java.util.List;
 @AllArgsConstructor
 
 @Service
-public class PowerAverage {
+public class Average {
     private int size = 100;
     private List<Integer> values = new ArrayList<>();
 
@@ -42,7 +42,7 @@ public class PowerAverage {
 
     /**
      *
-     * @return average power
+     * @return average
      */
     public Integer getAverage(){
         Integer sum = 0;

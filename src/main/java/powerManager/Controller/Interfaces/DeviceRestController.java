@@ -107,7 +107,4 @@ public class DeviceRestController {
     public ResponseEntity<String> changeMode(@PathVariable Long id, @PathVariable Integer mode){
        return consumerService.setConsumerMode(id, mode);
     }
-
-
-
 }

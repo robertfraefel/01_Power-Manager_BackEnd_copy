@@ -80,6 +80,7 @@ public class ConsumerRestController {
     public ResponseEntity<ConsumerDTO> getConsumer(@PathVariable Long consumerId){
         return consumerService.getConsumerDTO(consumerId);
     }
+
     @Operation( summary = "Get all consumer assigned by config id" )
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Consumers found",

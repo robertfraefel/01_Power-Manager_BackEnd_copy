@@ -17,7 +17,10 @@ public class WebConfig implements WebMvcConfigurer {
                         "https://powermanager.lakevision.ch:8080",
                         "https://powermanager.lakevision.ch:8081",
                         "https://powermanager.lakevision.ch",
-                        "https://pm_backend.lakevision.ch") // Adjust allowed origins if necessary
+                        "https://pmbackend.lakevision.ch",
+                        "https://pmbackend.lakevision.ch:8080",
+                        "https://pmbackend.lakevision.ch:8081",
+                        "https://pmbackend.lakevision.ch/swagger-ui/index.html#/") // Adjust allowed origins if necessary
                 .allowedMethods("GET", "POST", "PUT", "DELETE"); // Adjust allowed HTTP methods if necessary
     }
 }
