@@ -1,4 +1,4 @@
-package powerManager.WebRestController.DTO;
+package powerManager.Controller.DTO;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
 /**
  *<h1>WebConsumerToDTO</h1>

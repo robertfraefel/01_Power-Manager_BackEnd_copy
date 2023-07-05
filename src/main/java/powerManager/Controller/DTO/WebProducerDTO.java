@@ -1,12 +1,12 @@
-package powerManager.WebRestController.DTO;
+package powerManager.Controller.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 /**
- *<h1>WebConsumerDTO</h1>
- * WebConsumerDTO class
+ *<h1>WebProducerDTO</h1>
+ * WebProducerDTO class
  *
  * <pre></pre>
  *  © Power-Manager Team
@@ -19,12 +19,10 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class WebConsumerDTO {
+public class WebProducerDTO {
 
     private Long id;
     private String name;
-    private Integer actualConsumption;
-    private String status;
-    private Long remainingOnTime;
-    private Integer mode; // 0 -> auto , 1 -> permanent On , 2 --> permanent off, 3 --> ignore consumer
+    private Integer actualPower;
 }
+

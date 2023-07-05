@@ -1,4 +1,4 @@
-package powerManager.WebRestController.Service;
+package powerManager.Controller.Service;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -13,8 +13,8 @@ import powerManager.Config.Repositories.ConsumerRepository;
 import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import powerManager.Controller.StateMachine.Model.SortPriority;
 import powerManager.Controller.StateMachine.StateMachine;
-import powerManager.WebRestController.DTO.WebConsumerDTO;
-import powerManager.WebRestController.DTO.WebConsumerToDTO;
+import powerManager.Controller.DTO.WebConsumerDTO;
+import powerManager.Controller.DTO.WebConsumerToDTO;
 
 import java.util.ArrayList;
 import java.util.List;

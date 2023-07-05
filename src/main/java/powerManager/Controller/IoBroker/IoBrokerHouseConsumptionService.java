@@ -1,4 +1,4 @@
-package powerManager.Controller.IoBroker.Service;
+package powerManager.Controller.IoBroker;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

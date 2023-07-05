@@ -1,4 +1,4 @@
-package powerManager.WebRestController.Service;
+package powerManager.Controller.Service;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,8 +10,8 @@ import org.springframework.stereotype.Service;
 
 import powerManager.Controller.StateMachine.Model.SM_Producer;
 import powerManager.Controller.StateMachine.StateMachine;
-import powerManager.WebRestController.DTO.WebProducerDTO;
-import powerManager.WebRestController.DTO.WebProducerToDTO;
+import powerManager.Controller.DTO.WebProducerDTO;
+import powerManager.Controller.DTO.WebProducerToDTO;
 
 import java.util.ArrayList;
 import java.util.List;
