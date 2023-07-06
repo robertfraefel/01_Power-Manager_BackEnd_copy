@@ -62,10 +62,8 @@ public class WebStateMachineService {
             boolean configExists = configRepository.findById(id).isPresent();
             if (configExists) {
                 stateMachine.setConfigId(id);
-                LastConfig lastConfig = new LastConfig(id, configRepository.findById(id).get().getName());
-                lastConfigRepository.deleteAll();
-                lastConfigRepository.save(lastConfig);
                 return ResponseEntity.status(HttpStatus.OK).body("ID " + id + " activated");
+
             } else {
                 stateMachine.setConfigId(0L);
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID " + id + " not found");

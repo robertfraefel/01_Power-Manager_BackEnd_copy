@@ -50,7 +50,6 @@ public class IoBrokerConsumerService {
     /**
      * This method connect a Rest API from the IO Broker and get the actual consumption
      * @param smConsumer Consumer
-     * @return (Integer) actual Power
      */
     public void getActualConsumption(SM_Consumer smConsumer) {
         getResponseMono = webClient
@@ -89,7 +88,6 @@ public class IoBrokerConsumerService {
     /**
      * This method send a command to the IO Broker
      * @param uri URI as string of the endpoint
-     * @return (Integer) response as HTTPStatus
      */
     public void setPowerCommand(String uri) {
         postResponseMono = webClient

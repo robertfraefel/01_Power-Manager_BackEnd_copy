@@ -114,7 +114,10 @@ public class StateMachine {
      */
     private void StateWait(){
         if(commandRun) {
-              actual_State = State.INIT;
+            LastConfig lastConfig = new LastConfig(configId, configRepository.findById(configId).get().getName());
+            lastConfigRepository.deleteAll();
+            lastConfigRepository.save(lastConfig);
+            actual_State = State.INIT;
             }
 
         List<LastConfig> lastConfig = lastConfigRepository.findAll();
@@ -167,6 +170,7 @@ public class StateMachine {
                         )
                 );
             }
+            houseConsumptionList.clear();
             List<HouseConsumptionConfig> allHouseConsumption = houseConsumptionRepository.findHouseConsumptionByConfigurationsId(configId);
             for (HouseConsumptionConfig houseConsumption : allHouseConsumption) {
                 houseConsumptionList.add(

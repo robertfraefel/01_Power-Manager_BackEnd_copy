@@ -49,7 +49,6 @@ public class IoBrokerProducerService {
     /**
      * This method connect a Rest API from the IO Broker and get the actual power
      * @param smProducer Producer
-     * @return (Integer) actual Power
      */
     public void getActualPower(SM_Producer smProducer){
         responseMono = webClient

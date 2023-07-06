@@ -47,7 +47,6 @@ public class IoBrokerHouseConsumptionService {
     /**
      * This method connect a Rest API from the IO Broker and get the actual power
      * @param smHouseConsumption House consumption
-     * @return (Integer) actual Power
      */
     public void getHouseConsumption(SM_HouseConsumption smHouseConsumption){
         responseMono = webClient
