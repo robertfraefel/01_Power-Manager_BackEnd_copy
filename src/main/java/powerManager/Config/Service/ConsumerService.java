@@ -12,9 +12,8 @@ import powerManager.Config.Entities.ConsumerConfig;
 import powerManager.Config.Exception.ConsumerNotFoundException;
 import powerManager.Config.Repositories.ConsumerRepository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+
 /**
  *<h1>Consumer Service </h1>
  * Handles the the consumer devices. Consumer devices can be added updated and deleted
@@ -44,10 +43,12 @@ public class ConsumerService {
     }
 
     public ResponseEntity<?> addConsumer(ConsumerConfig consumer){
+        Map<String, String> data = new HashMap<>();
 
         boolean consumerExists = consumerRepository.findById(consumer.getId()).isPresent();
         if(consumerExists){
-            return ResponseEntity.badRequest().body("Consumer ID already exists");
+            data.put("message", "Consumer ID already exists");
+            return new ResponseEntity<>(data,HttpStatus.BAD_REQUEST);
         }
         consumerRepository.save(consumer);
         return ResponseEntity.ok(consumer);

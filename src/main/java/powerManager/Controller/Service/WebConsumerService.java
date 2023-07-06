@@ -17,7 +17,9 @@ import powerManager.Controller.DTO.WebConsumerDTO;
 import powerManager.Controller.DTO.WebConsumerToDTO;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static powerManager.Constants.Constants.*;
 /**
@@ -56,12 +58,16 @@ public class WebConsumerService {
         return allConsumerDTO;
     }
 
-    public ResponseEntity<String> setConsumerMode(Long consumerID, Integer mode) {
+    public ResponseEntity<Object> setConsumerMode(Long consumerID, Integer mode) {
+        Map<String, String> data = new HashMap<>();
+
         if((consumerRepository.findById(consumerID).isPresent() && (mode == auto || mode == permanentOn || mode == permanentOff || mode == ignoreDevice))) {
             stateMachine.ModeChange(consumerID, mode);
-            return ResponseEntity.status(HttpStatus.OK).body("Mode changed");
+            data.put("message", "Mode changed");
+            return new ResponseEntity<>(data,HttpStatus.OK);
         }
         else
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID " + consumerID + " not found");
+            data.put("message", "ID " + consumerID + " not found");
+        return new ResponseEntity<>(data,HttpStatus.NOT_FOUND);
     }
 }

@@ -13,9 +13,8 @@ import powerManager.Config.Entities.HouseConsumptionConfig;
 import powerManager.Config.Exception.HouseConsumptionNotFoundException;
 import powerManager.Config.Repositories.HouseConsumptionRepository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+
 /**
  *<h1>HouseConsumption Service </h1>
  * Handles the the house consumption devices. House consumption devices can be added updated and deleted
@@ -43,10 +42,12 @@ public class HouseConsumptionService {
         this.houseConsumptionRepository = houseConsumptionRepository;
     }
     public ResponseEntity<?> addHouseConsumption(HouseConsumptionConfig houseConsumption){
+        Map<String, String> data = new HashMap<>();
 
         boolean houseConsumptionExists = houseConsumptionRepository.findById(houseConsumption.getId()).isPresent();
         if(houseConsumptionExists){
-            throw new HouseConsumptionNotFoundException("HouseConsumption ID already exists");
+            data.put("message", "Consumer ID already exists");
+            return new ResponseEntity<>(data,HttpStatus.BAD_REQUEST);
         }
 
         houseConsumptionRepository.save(houseConsumption);

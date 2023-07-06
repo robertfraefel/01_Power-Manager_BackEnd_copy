@@ -13,6 +13,10 @@ import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Controller.Entities.LastConfig;
 import powerManager.Controller.Repositories.LastConfigRepository;
 import powerManager.Controller.StateMachine.StateMachine;
+
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  *<h1>Config WebStateMachineService</h1>
  * Service for statemachine
@@ -41,36 +45,44 @@ public class WebStateMachineService {
         this.lastConfigRepository = lastConfigRepository;
     }
 
-    public ResponseEntity<String> setCommand(boolean command){
+    public ResponseEntity<Object> setCommand(boolean command){
+        Map<String, String> data = new HashMap<>();
         if (command) {
             if (stateMachine.getConfigId() > 0) {
                 stateMachine.setCommandRun(true);
-                return ResponseEntity.status(HttpStatus.OK).body("OK");
+                data.put("message", "OK");
+                return new ResponseEntity<>(data,HttpStatus.OK);
             } else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No config loaded");
+                data.put("message", "No config loaded");
+                return new ResponseEntity<>(data,HttpStatus.NOT_FOUND);
             }
         }
         else{
             stateMachine.setCommandRun(false) ;
             lastConfigRepository.deleteAll();
-            return ResponseEntity.status(HttpStatus.OK).body("OK");
+            data.put("message", "OK");
+            return new ResponseEntity<>(data,HttpStatus.OK);
         }
     }
 
-    public ResponseEntity<String> setConfigId(Long id){
+    public ResponseEntity<Object> setConfigId(Long id){
+        Map<String, String> data = new HashMap<>();
         if(!stateMachine.isCommandRun()) {
             boolean configExists = configRepository.findById(id).isPresent();
             if (configExists) {
                 stateMachine.setConfigId(id);
-                return ResponseEntity.status(HttpStatus.OK).body("ID " + id + " activated");
+                data.put("message", "ID " + id + " activated");
+                return new ResponseEntity<>(data,HttpStatus.OK);
 
             } else {
                 stateMachine.setConfigId(0L);
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID " + id + " not found");
+                data.put("message", "ID " + id + " not found");
+                return new ResponseEntity<>(data,HttpStatus.NOT_FOUND);
             }
         }
         else {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Controller already running. Stop controller to activate new configuration");
+            data.put("message", "Controller already running. Stop controller to activate new configuration");
+            return new ResponseEntity<>(data,HttpStatus.BAD_REQUEST);
         }
     }
 

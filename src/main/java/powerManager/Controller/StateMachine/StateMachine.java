@@ -58,7 +58,7 @@ public class StateMachine {
     }
 
     private State actual_State;
-    private boolean commandRun;
+    private boolean commandRun = false;
     private Long configId = 0L;
 
     private final ConfigRepository configRepository;

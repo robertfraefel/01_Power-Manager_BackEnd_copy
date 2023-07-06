@@ -18,9 +18,8 @@ import powerManager.Config.Repositories.ConsumerRepository;
 import powerManager.Config.Repositories.HouseConsumptionRepository;
 import powerManager.Config.Repositories.ProducerRepository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+
 /**
  *<h1>Config Service</h1>
  * Handles the the configurations. Configurations can be added and deleted
@@ -58,10 +57,12 @@ public class ConfigService {
     }
 
     public ResponseEntity<?> addConfig(Config config) {
+        Map<String, String> data = new HashMap<>();
 
         boolean configExists = configRepository.findById(config.getId()).isPresent();
         if(configExists){
-            return ResponseEntity.badRequest().body("Configuration ID already exists");
+            data.put("message", "Configuration ID already exists");
+            return new ResponseEntity<>(data,HttpStatus.BAD_REQUEST);
         }
         configRepository.save(config);
         return ResponseEntity.ok(config);

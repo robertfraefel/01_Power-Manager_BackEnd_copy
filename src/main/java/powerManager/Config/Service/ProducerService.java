@@ -12,9 +12,8 @@ import powerManager.Config.DTO.ProducerDTO;
 import powerManager.Config.DTO.ProducerToDTO;
 import powerManager.Config.Exception.ProducerNotFoundException;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+
 /**
  *<h1>Producer Service </h1>
  * Handles the the Producer devices. Producer devices can be added updated and deleted
@@ -43,10 +42,11 @@ public class ProducerService {
     }
 
     public ResponseEntity<?> addProducer(ProducerConfig producer){
-
+        Map<String, String> data = new HashMap<>();
         boolean producerExists = producerRepository.findById(producer.getId()).isPresent();
         if(producerExists){
-            return ResponseEntity.badRequest().body("Producer ID already exists");
+            data.put("message", "Producer ID already exists");
+            return new ResponseEntity<>(data,HttpStatus.BAD_REQUEST);
         }
         producerRepository.save(producer);
         return ResponseEntity.ok(producer);
@@ -76,6 +76,7 @@ public class ProducerService {
         }
         return ResponseEntity.ok(allProducerDTO);
     }
+
     public ResponseEntity<List<ProducerDTO>> getAllProducerDTO(){
         List<ProducerConfig> allProducer  = producerRepository.findAll();
         List<ProducerDTO> allProducerDTO = new ArrayList<>();
@@ -86,13 +87,17 @@ public class ProducerService {
     }
 
     public ResponseEntity<?> updateProducer(Long producerId, ProducerDTO producerDTO){
-        if(producerDTO.getId() != null && !producerDTO.getId().equals(producerId))
-            return new ResponseEntity<>( "Path variable of id is not equal to producer id", HttpStatus.CONFLICT );
+        Map<String, String> data = new HashMap<>();
+        if(producerDTO.getId() != null && !producerDTO.getId().equals(producerId)){
+            data.put("message", "Path variable of id is not equal to producer id");
+            return new ResponseEntity<>(data,HttpStatus.CONFLICT);
+        }
 
         Optional<ProducerConfig> maybeConfig = producerRepository.findById(producerId);
-        if ( maybeConfig.isEmpty() )
-            return new ResponseEntity<>( "Unable to update producer with given id " + producerId,HttpStatus.NOT_FOUND );
-
+        if ( maybeConfig.isEmpty() ) {
+            data.put("message", "Unable to update producer with given id " + producerId);
+            return new ResponseEntity<>(data,HttpStatus.NOT_FOUND);
+        }
         ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
 
         producer.setId(producerDTO.getId());
@@ -105,10 +110,12 @@ public class ProducerService {
     }
 
     public ResponseEntity<?> deleteProducer(Long producerId){
+        Map<String, String> data = new HashMap<>();
         Optional<ProducerConfig> maybeConfig = producerRepository.findById(producerId);
-        if ( maybeConfig.isEmpty() )
-            return ResponseEntity.notFound().build();
-
+        if ( maybeConfig.isEmpty() ) {
+            data.put("message", "Unable to delete producer with given id " + producerId);
+            return new ResponseEntity<>(data,HttpStatus.NOT_FOUND);
+        }
         ProducerConfig producer = producerRepository.findById(producerId).orElseThrow();
         if(producer.getConfigurations().isEmpty()){
             producerRepository.deleteById(producerId);

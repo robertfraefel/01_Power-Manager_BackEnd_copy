@@ -79,7 +79,7 @@ public class DeviceRestController {
             @ApiResponse( responseCode = "200", description = "Config loaded"),
             @ApiResponse( responseCode = "400", description = "Invalid id")} )
     @PostMapping("/Config/{id}")
-    public ResponseEntity<String>  setConfig(@PathVariable Long id){
+    public ResponseEntity<?>  setConfig(@PathVariable Long id){
         return stateMachineService.setConfigId(id);
     }
 
@@ -89,7 +89,7 @@ public class DeviceRestController {
             @ApiResponse( responseCode = "400", description = "Invalid command")} )
     @PostMapping("/Command/{command}")
     @Parameter(name = "command", description = "Set boolean 'true' to start controller. Set boolean 'false' to stop controller")
-    public ResponseEntity<String> setCommand(@PathVariable Boolean command){
+    public ResponseEntity<?> setCommand(@PathVariable Boolean command){
         return stateMachineService.setCommand(command);
     }
     @Operation( summary = "Get status of controller" )
@@ -104,7 +104,7 @@ public class DeviceRestController {
     @ApiResponses( {
             @ApiResponse( responseCode = "200", description = "Mode sent")})
     @PutMapping("/consumer/{id}/{mode}")
-    public ResponseEntity<String> changeMode(@PathVariable Long id, @PathVariable Integer mode){
+    public ResponseEntity<?> changeMode(@PathVariable Long id, @PathVariable Integer mode){
        return consumerService.setConsumerMode(id, mode);
     }
 }
