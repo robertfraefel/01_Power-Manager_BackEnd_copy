@@ -39,8 +39,8 @@ public class LoadBalancer {
     private final IoBrokerConsumerService ioBrokerConsumerService;
     private final IoBrokerProducerService ioBrokerProducerService;
     private final IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService;
-    private final Average powerAverage;
-    private final Average consumptionAverage;
+    private final Average powerAverage = new Average();
+    private final Average consumptionAverage = new Average();
 
     Integer power;
     Integer consumption;
@@ -52,13 +52,10 @@ public class LoadBalancer {
     @Autowired
     public LoadBalancer(IoBrokerConsumerService ioBrokerConsumerService,
                         IoBrokerProducerService ioBrokerProducerService,
-                        IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService,
-                        Average powerAverage, Average consumptionAverage){
+                        IoBrokerHouseConsumptionService ioBrokerHouseConsumptionService){
         this.ioBrokerConsumerService = ioBrokerConsumerService;
         this.ioBrokerProducerService = ioBrokerProducerService;
         this.ioBrokerHouseConsumptionService = ioBrokerHouseConsumptionService;
-        this.powerAverage = powerAverage;
-        this.consumptionAverage = consumptionAverage;
     }
 
     /**
