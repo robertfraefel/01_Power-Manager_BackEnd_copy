@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +24,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 
-@Service
 public class Average {
     private int size = 100;
     private List<Integer> values = new ArrayList<>();
