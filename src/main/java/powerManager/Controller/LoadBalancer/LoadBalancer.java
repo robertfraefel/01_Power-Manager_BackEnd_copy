@@ -1,5 +1,6 @@
 package powerManager.Controller.LoadBalancer;
 
+import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +10,9 @@ import powerManager.Controller.IoBroker.IoBrokerHouseConsumptionService;
 import powerManager.Controller.IoBroker.IoBrokerProducerService;
 import powerManager.Controller.StateMachine.Model.*;
 
+import java.text.SimpleDateFormat;
 import java.time.Instant;
+import java.util.Date;
 import java.util.List;
 
 import static powerManager.Constants.Constants.*;
@@ -34,6 +37,7 @@ import static powerManager.Constants.Constants.*;
  * @since   14.06.2023
  */
 @Controller
+@Getter
 public class LoadBalancer {
 
     private final IoBrokerConsumerService ioBrokerConsumerService;
@@ -46,6 +50,9 @@ public class LoadBalancer {
     Integer consumption;
     Integer expectedConsumption;
     Integer remainingPower;
+    String lastPowerONCommandLog;
+    String lastPowerOFFCommandLog;
+    SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 
     private final Logger logger = LoggerFactory.getLogger(LoadBalancer.class);
 
@@ -197,6 +204,7 @@ public class LoadBalancer {
                 remainingPower -= consumer.getExpectedConsumption();
                 consumer.setSwitchOnTime(Instant.now().toEpochMilli());
                 logger.info("Set powerOn command to: " + consumer.getName());
+                lastPowerONCommandLog = formatter.format(new Date()) + " : Set powerOn command to: " + consumer.getName();
             }
         }
 
@@ -208,6 +216,7 @@ public class LoadBalancer {
                 ioBrokerConsumerService.setPowerCommand(consumer.getURL_powerOffCmd());
                 consumer.setLastCommand(powerOffStatus);
                 logger.info("Set powerOff command to: " + consumer.getName());
+                lastPowerOFFCommandLog = formatter.format(new Date()) + " : Set powerOff command to: " + consumer.getName();
                 }
             }
         }

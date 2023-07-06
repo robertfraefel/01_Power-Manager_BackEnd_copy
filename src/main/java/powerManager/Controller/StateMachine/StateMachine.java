@@ -12,6 +12,7 @@ import powerManager.Config.Repositories.ConfigRepository;
 import powerManager.Config.Repositories.ConsumerRepository;
 import powerManager.Config.Repositories.HouseConsumptionRepository;
 import powerManager.Config.Repositories.ProducerRepository;
+import powerManager.Controller.DTO.WebSystemOverviewDTO;
 import powerManager.Controller.Entities.LastConfig;
 import powerManager.Controller.IoBroker.IoBrokerConsumerService;
 import powerManager.Controller.IoBroker.IoBrokerHouseConsumptionService;
@@ -22,9 +23,7 @@ import powerManager.Controller.StateMachine.Model.SM_Consumer;
 import powerManager.Controller.StateMachine.Model.SM_HouseConsumption;
 import powerManager.Controller.StateMachine.Model.SM_Producer;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 import static powerManager.Constants.Constants.*;
 /**
@@ -215,4 +214,20 @@ public class StateMachine {
             }
         }
     }
+
+    public WebSystemOverviewDTO getSystemOverview() {
+        List<LastConfig> lastConfig = lastConfigRepository.findAll();
+        if (!lastConfig.isEmpty() && actual_State == State.RUNNING) {
+            return new WebSystemOverviewDTO(
+                    lastConfig.get(0).getName(),
+                    loadBalancer.getPower(),
+                    loadBalancer.getConsumption(),
+                    loadBalancer.getRemainingPower(),
+                    loadBalancer.getLastPowerONCommandLog(),
+                    loadBalancer.getLastPowerOFFCommandLog()
+            );
+        }
+        return null;
+    }
+
 }

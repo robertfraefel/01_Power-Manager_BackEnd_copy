@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import powerManager.Config.Repositories.ConfigRepository;
-import powerManager.Controller.Entities.LastConfig;
+import powerManager.Controller.DTO.WebSystemOverviewDTO;
 import powerManager.Controller.Repositories.LastConfigRepository;
 import powerManager.Controller.StateMachine.StateMachine;
 
@@ -88,5 +88,15 @@ public class WebStateMachineService {
 
     public String getActualState(){
         return stateMachine.getActual_State().toString();
+    }
+
+    public ResponseEntity<Object> getSystemOverview(){
+        Map<String, String> data = new HashMap<>();
+        WebSystemOverviewDTO systemOverview = stateMachine.getSystemOverview();
+        if (systemOverview != null) {
+            return ResponseEntity.ok(systemOverview);
+        }
+        data.put("message", "System not running");
+        return new ResponseEntity<>(data, HttpStatus.OK);
     }
 }

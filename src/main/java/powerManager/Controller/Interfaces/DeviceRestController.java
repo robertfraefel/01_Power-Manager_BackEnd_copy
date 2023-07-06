@@ -107,4 +107,12 @@ public class DeviceRestController {
     public ResponseEntity<?> changeMode(@PathVariable Long id, @PathVariable Integer mode){
        return consumerService.setConsumerMode(id, mode);
     }
+
+    @Operation( summary = "System overview" )
+    @ApiResponses( {
+            @ApiResponse( responseCode = "200", description = "System overview sent")})
+    @GetMapping("/overview")
+    public ResponseEntity<?> getSystemOverview(){
+        return stateMachineService.getSystemOverview();
+    }
 }
