@@ -61,13 +61,24 @@ public class WebConsumerService {
     public ResponseEntity<Object> setConsumerMode(Long consumerID, Integer mode) {
         Map<String, String> data = new HashMap<>();
 
-        if((consumerRepository.findById(consumerID).isPresent() && (mode == auto || mode == permanentOn || mode == permanentOff || mode == ignoreDevice))) {
-            stateMachine.ModeChange(consumerID, mode);
-            data.put("message", "Mode changed");
-            return new ResponseEntity<>(data,HttpStatus.OK);
+        boolean validMode = (mode == auto || mode == permanentOn || mode == permanentOff || mode == ignoreDevice);
+        if (!validMode) {
+            data.put("message", "Invalid mode");
+            return new ResponseEntity<>(data, HttpStatus.BAD_REQUEST);
         }
-        else
+
+        var maybeConsumer = consumerRepository.findById(consumerID);
+        if (maybeConsumer.isEmpty()) {
             data.put("message", "ID " + consumerID + " not found");
-        return new ResponseEntity<>(data,HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(data, HttpStatus.NOT_FOUND);
+        }
+
+        var consumer = maybeConsumer.get();
+        consumer.setMode(mode);
+        consumerRepository.save(consumer);
+
+        stateMachine.ModeChange(consumerID, mode);
+        data.put("message", "Mode changed");
+        return new ResponseEntity<>(data, HttpStatus.OK);
     }
 }

@@ -52,6 +52,7 @@ public class ConsumerConfig {
     private String URL_powerOnCmd;
     private String URL_powerOffCmd;
     private String URL_actualConsumption;
+    private Integer mode = 0;
 
     public ConsumerConfig(Long id,
                           String name,
@@ -60,7 +61,8 @@ public class ConsumerConfig {
                           Integer minRunTime,
                           String URL_powerOnCmd,
                           String URL_powerOffCmd,
-                          String URL_actualConsumption) {
+                          String URL_actualConsumption,
+                          Integer mode) {
         this.id = id;
         this.name = name;
         this.priority = priority;
@@ -69,5 +71,6 @@ public class ConsumerConfig {
         this.URL_powerOnCmd = URL_powerOnCmd;
         this.URL_powerOffCmd = URL_powerOffCmd;
         this.URL_actualConsumption = URL_actualConsumption;
+        this.mode = mode;
     }
 }

@@ -149,7 +149,7 @@ public class StateMachine {
                                 powerOffStatus,
                                 0L,
                                 0L,
-                                auto,
+                                consumer.getMode() == null ? auto : consumer.getMode(),
                                 powerOnStatus
 
                         )

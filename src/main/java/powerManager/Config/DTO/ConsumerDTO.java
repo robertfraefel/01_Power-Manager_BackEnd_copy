@@ -27,4 +27,5 @@ public class ConsumerDTO {
     private String URL_powerOnCmd;
     private String URL_powerOffCmd;
     private String URL_actualConsumption;
+    private Integer mode;
 }

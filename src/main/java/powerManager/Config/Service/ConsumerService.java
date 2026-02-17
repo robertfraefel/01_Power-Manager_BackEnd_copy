@@ -14,6 +14,8 @@ import powerManager.Config.Repositories.ConsumerRepository;
 
 import java.util.*;
 
+import static powerManager.Constants.Constants.auto;
+
 /**
  *<h1>Consumer Service </h1>
  * Handles the the consumer devices. Consumer devices can be added updated and deleted
@@ -63,7 +65,8 @@ public class ConsumerService {
                 consumerDTO.getMinRunTime(),
                 consumerDTO.getURL_powerOnCmd(),
                 consumerDTO.getURL_powerOffCmd(),
-                consumerDTO.getURL_actualConsumption()
+                consumerDTO.getURL_actualConsumption(),
+                consumerDTO.getMode() == null ? auto : consumerDTO.getMode()
                 )
         );
     }
@@ -110,6 +113,7 @@ public class ConsumerService {
         consumer.setURL_powerOnCmd(consumerDTO.getURL_powerOnCmd());
         consumer.setURL_powerOffCmd(consumerDTO.getURL_powerOffCmd());
         consumer.setURL_actualConsumption(consumerDTO.getURL_actualConsumption());
+        consumer.setMode(consumerDTO.getMode() == null ? auto : consumerDTO.getMode());
 
         consumerRepository.save(consumer);
         return ResponseEntity.ok(ConsumerToDTO.fromDomain(consumer));

@@ -21,7 +21,8 @@ public class ConsumerToDTO {
                 consumer.getMinRunTime(),
                 consumer.getURL_powerOnCmd(),
                 consumer.getURL_powerOffCmd(),
-                consumer.getURL_actualConsumption()
+                consumer.getURL_actualConsumption(),
+                consumer.getMode()
         );
     }
 }
